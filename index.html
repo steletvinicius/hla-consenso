@@ -186,7 +186,7 @@ table.placa tr:hover td.amostra { background: var(--surface-2); }
 .qcdot.novo { background: var(--accent); border-radius: 2px; transform: rotate(45deg); width: 7px; height: 7px; }
 
 /* ---------------------------------------------------------------- painel lateral */
-.painel { position: fixed; top: 0; right: 0; bottom: 0; width: min(760px, 96vw); background: var(--surface-1); border-left: 1px solid var(--border); box-shadow: -10px 0 40px rgba(0,0,0,.15); z-index: 40; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .18s ease-out; }
+.painel { position: fixed; top: var(--topo-h, 0px); right: 0; bottom: 0; width: min(var(--painel-w, 560px), 96vw); background: var(--surface-1); border-left: 1px solid var(--border); box-shadow: -10px 0 40px rgba(0,0,0,.15); z-index: 40; display: flex; flex-direction: column; transform: translateX(100%); transition: transform .18s ease-out; }
 .painel:not(.aberto) { visibility: hidden; transition: transform .18s ease-out, visibility 0s .18s; }
 .painel.aberto { transform: none; }
 .painel header { padding: 14px 20px; border-bottom: 1px solid var(--border); display: flex; gap: 12px; align-items: center; }
@@ -225,7 +225,8 @@ table.placa tr:hover td.amostra { background: var(--surface-2); }
 .alertas li .ic { font-weight: 700; width: 16px; text-align: center; }
 .alertas li.erro { background: var(--critical-soft); }
 .alertas li.aviso { background: var(--warning-soft); }
-.decisao { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.decisao { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 8px; }
+.decisao .opcao { min-width: 0; } .decisao .opcao .t2 { overflow-wrap: anywhere; }
 .opcao { border: 1.5px solid var(--border); border-radius: 10px; padding: 8px 10px; background: var(--surface-1); cursor: pointer; text-align: left; display: flex; flex-direction: column; gap: 2px; min-height: 64px; }
 .opcao:hover { border-color: var(--text-muted); }
 .opcao[aria-pressed="true"] { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); background: var(--accent-soft); }
@@ -377,6 +378,86 @@ b.dc-cinza { color: var(--text-primary); background: var(--warning-soft); paddin
 
 .aviso-mac{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 14px;margin:0 0 14px;border:1px solid #fab219;border-left-width:4px;border-radius:8px;background:color-mix(in srgb,#fab219 10%,transparent)}
 a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items: center; }
+.sessoes-salvas { margin-top: 18px; font-size: 13px; }
+.sessoes-salvas summary { cursor: pointer; color: var(--text-secondary); }
+.tabela-sessoes { border-collapse: collapse; width: 100%; }
+.tabela-sessoes td { padding: 4px 8px 4px 0; border-top: 1px solid var(--border); vertical-align: middle; }
+
+/* revisão por gene */
+.gv-abas { display: flex; gap: 6px; flex-wrap: wrap; margin: 4px 0 12px; }
+.gv-aba { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-1); font: 600 14px var(--sans); color: var(--text-secondary); cursor: pointer; }
+.gv-aba[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.gv-aba .cont { font-size: 11px; background: var(--critical); color: #fff; border-radius: 99px; padding: 0 6px; line-height: 16px; }
+.gv-aba .ok-g { font-size: 12px; color: var(--good); } .gv-aba[aria-pressed="true"] .ok-g { color: #fff; }
+.gv-barra { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.gv-lote { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; padding: 8px 12px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-1); margin-bottom: 8px; font-size: 13px; }
+.gv-lote.ativo { border-color: var(--accent); background: var(--accent-soft); position: sticky; top: 0; z-index: 3; margin-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; }
+.gv-lote .sep { width: 1px; align-self: stretch; background: var(--border); margin: 0 4px; }
+.btn.pequeno.primario { color: #fff; }
+.gv-wrap { background: var(--surface-1); border: 1px solid var(--border); border-radius: var(--radius); }   /* sem overflow: o cabeçalho trava em relação à página */
+table.gv { width: 100%; border-collapse: collapse; font-size: 13px; }
+table.gv th { text-align: left; font-size: 12px; text-transform: uppercase; letter-spacing: .5px; color: var(--surface-1); font-weight: 700; padding: 9px 8px; border-bottom: 1px solid var(--text-primary); background: var(--text-primary); position: sticky; top: var(--gv-lote-h, 0px); z-index: 2; box-shadow: 0 1px 0 var(--border); }
+table.gv thead th:first-child { border-top-left-radius: var(--radius); } table.gv thead th:last-child { border-top-right-radius: var(--radius); }
+table.gv td { padding: 5px 8px; border-bottom: 1px solid var(--surface-2); vertical-align: middle; }
+table.gv tr.pend td { background: color-mix(in srgb, var(--critical) 4%, transparent); }
+table.gv tr.sel td { background: var(--accent-soft); }
+table.gv td.ck, table.gv th.ck { width: 28px; text-align: center; }
+table.gv td.fl { min-width: 180px; }
+.gv-am { font: 700 13px var(--mono); background: none; border: none; color: var(--text-primary); cursor: pointer; padding: 4px 2px; text-decoration: underline dotted var(--text-muted); }
+.gv-st { font-size: 11.5px; padding: 1px 8px; white-space: nowrap; }
+.gv-sw, .gv-lib { display: grid; grid-template-columns: 1fr; text-align: left; min-width: 150px; padding: 5px 9px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-1); cursor: pointer; font: 12.5px var(--mono); color: var(--text-primary); position: relative; }
+.gv-sw:hover { border-color: var(--accent); }
+.gv-sw .s { font: 11px var(--sans); color: var(--text-muted); margin-top: 2px; }
+.gv-sw.escolhido { border: 2px solid var(--accent); background: var(--accent-soft); padding: 4px 8px; }
+.gv-sw.lado.escolhido { border-color: var(--side); background: var(--side-soft); }
+.gv-sw.rej { background: repeating-linear-gradient(135deg, var(--critical-soft) 0 8px, var(--surface-1) 8px 16px); }
+.gv-sw.rej.escolhido { background: var(--accent-soft); }
+.gv-lib { background: var(--surface-2); font-weight: 600; padding-left: 40px; }
+.gv-lib .mk { position: absolute; left: 7px; top: 50%; transform: translateY(-50%); }
+.gv-lib.pend { border-color: var(--critical); background: var(--critical-soft); }
+.gv-vazio { color: var(--text-muted); font-size: 12px; }
+.gv-chip { display: inline-block; font-size: 11px; padding: 0 7px; border-radius: 99px; margin: 1px 3px 1px 0; border: 1px solid var(--border); line-height: 18px; white-space: nowrap; }
+.gv-chip.erro { background: var(--critical-soft); border-color: var(--critical); }
+.gv-chip.aviso { background: var(--warning-soft); border-color: var(--warning); }
+.gv-chip.info { background: var(--surface-2); color: var(--text-secondary); }
+.gv-rodape { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; }
+
+/* painel lateral ao lado do conteúdo (não cobre) */
+.painel-alca { position: absolute; left: -4px; top: 0; bottom: 0; width: 8px; cursor: col-resize; z-index: 2; }
+.painel-alca:hover, body.arrastando .painel-alca { background: var(--accent); opacity: .35; }
+body.arrastando { cursor: col-resize; user-select: none; }
+body.arrastando .painel { transition: none; }
+@media (min-width: 1000px) {
+  body.painel-aberto #main { margin-right: min(var(--painel-w, 560px), 96vw); }
+  body.painel-aberto .painel { box-shadow: none; }
+}
+#main { transition: margin-right .18s ease-out; }
+.gv-nt { font: 700 11px var(--sans); padding: 5px 7px; border-radius: 7px; border: 1px solid var(--border); background: var(--surface-1); color: var(--text-muted); cursor: pointer; }
+.gv-nt:hover { border-color: var(--critical); color: var(--critical); }
+.gv-nt.escolhido { background: var(--critical-soft); border: 2px solid var(--critical); color: var(--critical); padding: 4px 6px; }
+table.gv td.nt { width: 40px; padding-left: 0; padding-right: 0; text-align: center; }
+table.gv tr.vazia td { color: var(--text-muted); }
+
+.gv-chip.ld { background: var(--side-soft); border-color: var(--side); border-style: dashed; color: var(--text-secondary); }
+.protocolo { display: flex; flex-direction: column; gap: 4px; margin: 14px 0 4px; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface-1); font-size: 13.5px; }
+.protocolo label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.abas .etapa { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 700; margin-right: 6px; }
+.abas-sep { width: 1px; align-self: stretch; background: var(--border); margin: 4px 4px; }
+.ld-conf { margin-top: 4px; font-size: 12px; } .ld-conf.ok { color: var(--good); } .ld-conf a { color: var(--text-muted); margin-left: 6px; }
+/* abas numa linha própria, abaixo do cabeçalho: sobra espaço para os dados da corrida */
+.topo { flex-wrap: wrap; row-gap: 8px; }
+.topo .abas { order: 10; flex-basis: 100%; width: 100%; justify-content: flex-start; }
+.topo .projeto .chips { flex-wrap: wrap; }
+.chip { white-space: nowrap; }
+
+table.gv td.gl { font: 11.5px/1.45 var(--mono); max-width: 230px; color: var(--text-secondary); }
+table.gv td.gl .g { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 4px; border-radius: 4px; margin: 1px 0; }
+table.gv td.gl .g.comum { background: var(--good-soft); color: var(--text-primary); }
+table.gv td.gl .g.exclusivo { background: var(--critical-soft); color: var(--text-primary); }
+table.gv td.gl .mais-g { font: 11px var(--sans); color: var(--text-muted); padding-left: 4px; }
+table.gv th.sw-e { box-shadow: inset 0 -3px 0 var(--accent); }
+table.gv th.sw-a { box-shadow: inset 0 -3px 0 var(--side); }
+.gv-sw, .gv-lib { min-width: 120px; }
 
 </style>
 </head>
@@ -388,12 +469,14 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
   </div>
   <div class="projeto" id="projeto"></div>
   <nav class="abas hidden" id="abas" role="tablist">
-    <button role="tab" data-aba="placa" aria-selected="true">Placa</button>
+    <button role="tab" data-aba="genes" aria-selected="true"><span class="etapa">1</span>Por gene</button>
+    <button role="tab" data-aba="hemi"><span class="etapa">2</span>DRB3/4/5 <span class="cont" id="cont-hemi">0</span></button>
+    <button role="tab" data-aba="ld"><span class="etapa">3</span>Ligação <span class="cont" id="cont-ld">0</span></button>
+    <button role="tab" data-aba="exportar"><span class="etapa">4</span>Exportar</button>
+    <span class="abas-sep"></span>
+    <button role="tab" data-aba="placa">Placa</button>
     <button role="tab" data-aba="revisao">Revisão <span class="cont" id="cont-pend">0</span></button>
-    <button role="tab" data-aba="hemi">DRB3/4/5 <span class="cont" id="cont-hemi">0</span></button>
-    <button role="tab" data-aba="ld">Ligação</button>
     <button role="tab" data-aba="qualidade">Qualidade</button>
-    <button role="tab" data-aba="exportar">Exportar</button>
   </nav>
   <button class="icone-btn" id="bt-atalhos" title="Atalhos de teclado (?)">⌨</button>
   <button class="icone-btn" id="bt-tema" title="Tema claro/escuro">Tema</button>
@@ -415,11 +498,18 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       <div class="slot vazio" id="slot-dmr"><h3>Lista do REDOME (opcional)</h3><div class="arq">Patient;DMR;ORIGEM;NOME</div></div>
     </div>
     <div class="privacidade">🔒 <div>Tudo é processado <b>no seu navegador</b>. Nenhum arquivo ou resultado é enviado para a internet. As decisões ficam salvas neste computador (por corrida) e podem ser exportadas.</div></div>
+    <div class="protocolo" role="radiogroup" aria-label="Protocolo da corrida">
+      <b>Protocolo da corrida</b>
+      <label><input type="radio" name="protocolo" value="captura"> Captura híbrida <span class="muted">— estimar o número de cópias (dosagem gênica)</span></label>
+      <label><input type="radio" name="protocolo" value="pcr"> PCR / amplicon <span class="muted">— não estimar (os reads não refletem as cópias)</span></label>
+      <span class="muted" style="font-size:12px">A duplicação de DRB3/4/5 é removida nos dois casos (pelo DRB1).</span>
+    </div>
     <div class="acoes-inicio">
       <button class="btn primario" id="bt-analisar" disabled>Analisar corrida →</button>
       <span class="muted" id="dica-inicio">Falta o export do NGSengine.</span>
     </div>
     <div class="erro-msg" id="erro-inicio"></div>
+    <div class="sessoes-salvas" id="sessoes-salvas"></div>
   </section>
 
   <section id="tela-app" class="hidden"></section>
@@ -1263,6 +1353,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     if (!S.locos.length && !A.locos.length)
       throw new Error(`${nomeArquivo}: não encontrei as abas Summary/Ambiguities do Assign.`);
     const ids = new Set([...Object.keys(S.dados), ...Object.keys(A.dados)]);
+    const imgtAssign = (String(info["References"] || "").match(/\d+\.\d+\.\d+/) || [""])[0];
     const locos = [];
     const v = (T, id, lc) => ((T.dados[id] || {})[lc] || []).filter(Boolean);
     const pct = s => { const f = parseFloat(String(s).replace("%", "")); return Number.isFinite(f) ? f : null; };
@@ -1275,7 +1366,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
         const cov = v(C, id, lc).map(x => parseFloat(x)).filter(Number.isFinite);
         const bal = v(B, id, lc).map(pct).filter(x => x !== null);
         locos.push({
-          id, chave: chaveId(id), locus: lc, arquivo: nomeArquivo,
+          id, chave: chaveId(id), locus: lc, arquivo: nomeArquivo, imgt: imgtAssign,
           alelo1: sum[0] || "", alelo2: sum[1] || "",
           gl: insuf ? "" : amb.replace(/\s+/g, ""),
           glBruto: v(A, id, lc)[0] ? v(A, id, lc)[0].replace(/ /g, "") : "",   // igual ao app R
@@ -1576,6 +1667,30 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     return [{ nivel: "info", metrica: "ld", texto: `LD ${x.par}: haplótipos esperados — ${hs}` }];
   }
 
+  /** Alelo nulo (sufixo N) na tipagem que seria liberada (aviso) ou só entre as alternativas (informativo). */
+  function alertasNulos(lin) {
+    const nulo = a => /\*[\d:]+N$/.test(String(a || ""));
+    const naTipagem = [...(lin.opcoes.engine || []), ...(lin.opcoes.assign || [])].filter(nulo);
+    if (naTipagem.length) return [{ nivel: "aviso", metrica: "nulo", texto: `Alelo nulo na tipagem: ${[...new Set(naTipagem)].join(", ")}` }];
+    const alt = [...(lin.comp.paresEngine || []), ...(lin.comp.paresAssign || [])].join("+").split("+").filter(nulo);
+    const glE = lin.engine ? String(lin.engine.glConclusiva || "").split(/[|+/]/).filter(nulo) : [];
+    const todos = [...new Set([...alt, ...glE])];
+    return todos.length ? [{ nivel: "info", metrica: "nulo", texto: `Alelo nulo entre os genótipos possíveis: ${todos.slice(0, 4).join(", ")}${todos.length > 4 ? "…" : ""}` }] : [];
+  }
+  /** Alelo raro: pouco observado na referência local (legado de doadores; só os locos da referência de LD). */
+  function alertasRaros(lin, cfg, L) {
+    if (!cfg || typeof cfg.contarAlelo !== "function") return [];
+    const op = lin.engine && lin.engine.status === "Approved" && lin.opcoes.engine ? lin.opcoes.engine : lin.opcoes.assign || lin.opcoes.engine;
+    if (!op) return [];
+    const out = [];
+    for (const a of [...new Set(op.filter(Boolean))]) {
+      const r = cfg.contarAlelo(lin.locus, a);
+      if (!r) continue;   // locus fora da referência ou código MAC
+      if (r.n < 0.5) out.push({ nivel: "aviso", metrica: "raro", texto: `Alelo sem registro na referência local: ${r.alelo} (0 de ${r.total} cromossomos)` });
+      else if (r.n < L.ldLimiteRaro) out.push({ nivel: "aviso", metrica: "raro", texto: `Alelo raro na referência local: ${r.alelo} (≈${r.n.toFixed(1)} de ${r.total} cromossomos)` });
+    }
+    return out;
+  }
   const HEMI_LOCOS = ["HLA-DRB3", "HLA-DRB4", "HLA-DRB5"];
   function alertasDosagem(lin, L) {
     const d = lin.dosagem, out = [];
@@ -1608,6 +1723,15 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     if (a && (a.alelo1 || a.alelo2))
       op.assign = [prefixarLocus(lc, a.alelo1), prefixarLocus(lc, a.alelo2)];
     return op;
+  }
+
+  /** O Assign não usa "?": a tipagem precisa de código NMDP quando a aba Ambiguities tem mais de um
+   *  genótipo distinto em 3 campos. Devolve a GL no formato da API MAC (genótipos separados por "|"). */
+  function ambiguidadeAssign(a) {
+    if (!a || !a.gl) return null;
+    const gs = genotiposAssign(a.gl);
+    if (paresDe(gs, 3, false).pares.size < 2) return null;
+    return { gl: gs.map(g => g.map(x => x[0]).join("+")).join("|"), imgt: a.imgt || "", genotipos: gs.length };
   }
 
   /** Junta Engine + Assign por amostra/locus, compara e sugere a decisão. */
@@ -1644,6 +1768,8 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
         ? { status: e && (e.glConclusiva || e.glResultado) ? (e.status === "Approved" ? "aprovado" : "rejeitado_engine") : "ausente" }
         : comparar(e ? e.glConclusiva : "", a ? a.gl : "", opc);
       lin.opcoes = opcoesLiberacao(lin);
+      lin.semMac = !!(lin.opcoes.engine && /\?/.test(lin.opcoes.engine.join("") + (e ? (e.nmdp1 || "") + (e.nmdp2 || "") : "")));   // "?" no código bruto ou reduzido
+      lin.assignMac = ambiguidadeAssign(a);
       return lin;
     }
     function sugerir(lin) {
@@ -1651,12 +1777,11 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       const temOpcao = !!lin.opcoes.engine;
       const temTipagemEngine = !!(e && (e.glConclusiva || e.glResultado || e.nmdp1));
       if (st === "ausente" && !temTipagemEngine) return { fonte: "nenhuma", automatica: true, motivo: "Locus não tipado em nenhum software" };
-      if (temOpcao && /\?/.test(lin.opcoes.engine.join("") + (e ? (e.nmdp1 || "") + (e.nmdp2 || "") : ""))) {   // "?" no código bruto ou reduzido
-        lin.semMac = true;
-        return { fonte: null, automatica: false, motivo: "Código NMDP incompleto (“?”): consulte a API MAC para obter o código" };
-      }
+      // rejeitado vem antes do "?": a tipagem do NGSengine não será usada, então não há código a consultar
       if (e && !aprov && temTipagemEngine && ntRejeitado)
         return { fonte: "nt", automatica: true, motivo: `Locus ${e.status === "Rejected" ? "rejeitado" : "não aprovado"} no NGSengine → NT no resultado final` };
+      if (lin.semMac)
+        return { fonte: null, automatica: false, motivo: "Código NMDP incompleto (“?”): consulte a API MAC para obter o código" };
       if (modoEngine) {
         if (aprov && temOpcao) {
           if (exigirRevisaoQC && lin.qcNivel === "erro") return { fonte: null, automatica: false, motivo: "Aprovado no NGSengine, mas com alerta vermelho de QC" };
@@ -1681,10 +1806,15 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       if (e && !aprov && temTipagemEngine) m = `Locus ${e.status === "Rejected" ? "rejeitado" : "não aprovado"} no NGSengine` + (m ? " · " + m : "");
       return { fonte: null, automatica: false, motivo: m || "Revisar" };
     }
-    const dosagemRef = calcularDosagem(linhas, L, cfg);
+    // dosagem só para captura híbrida (cfg.dosagem === false: corrida de PCR/amplicon, sem estimativa de cópias)
+    const usarDosagem = !(cfg && cfg.dosagem === false);
+    const dosagemRef = usarDosagem ? calcularDosagem(linhas, L, cfg) : null;
+    if (!usarDosagem) for (const l of linhas) l.dosagem = null;
     if (cfg && typeof cfg.checarLD === "function") aplicarLD(linhas, cfg.checarLD);
     for (const lin of linhas) {
-      lin.qc = avaliarQC(lin.engine, lin.assign, L).concat(alertasDosagem(lin, L), alertasLD(lin, cfg));
+      // LD é uma revisão à parte (combina 2 genes): fica em lin.ldAlertas, só informativo, e não entra no QC
+      lin.ldAlertas = alertasLD(lin, cfg);
+      lin.qc = avaliarQC(lin.engine, lin.assign, L).concat(alertasDosagem(lin, L), alertasNulos(lin), alertasRaros(lin, cfg, L));
       lin.qcNivel = pior(lin.qc);
       lin.sugestao = sugerir(lin);
       if (modoEngine && lin.comp.status === "aprovado" && !lin.sugestao.automatica) lin.comp.status = "revisar";
@@ -1703,6 +1833,8 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     if (d.fonte === "nenhuma") return { estado: "nenhuma", alelos: ["", ""] };
     if (d.fonte === "nt" || d.fonte === "nao_liberar") return { estado: "nt", alelos: ["NT", "NT"] };
     if (d.fonte === "manual" || d.fonte === "mac") return { estado: d.fonte, alelos: [d.alelo1 || "", d.alelo2 || ""] };
+    // Assign ambíguo: fica pendente até obter o código na API MAC (ou o analista liberar o Summary assim mesmo)
+    if (d.fonte === "assign" && lin.assignMac && !d.semCodigo) return { estado: "pendente", alelos: ["", ""], aguardaMac: true };
     const op = lin.opcoes[d.fonte];
     return op ? { estado: d.fonte, alelos: op.slice() } : { estado: "pendente", alelos: ["", ""] };
   }
@@ -1989,13 +2121,13 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     return txt;
   }
 
-  const VERSAO = "2026.11.24";   // atualize a cada versão publicada (aparece no app, no relatório e no gabarito)
+  const VERSAO = "2026.11.28";   // atualize a cada versão publicada (aparece no app, no relatório e no gabarito)
   const api = {
     VERSAO, codificarMac,
     LOCOS, STATUS, LIMITES_PADRAO, enxugarXml, parseXml, lerEngine, lerAssign, reduzirCampos, tresCampos,
     genotiposEngine, genotiposAssign, comparar, avaliarQC, consolidar, tipagemLiberada,
     analisarHemizigose, CANDIDATOS_REF, lerListaDmr, buscarDmr, exportarRedome, aplicarCopias, resultadoFinal, exportarConsensoR, exportarComparativo, exportarInfoAdicionais,
-    chaveId, csv, HEMI, NOME_DR, LOCOS_FINAL,
+    ambiguidadeAssign, chaveId, csv, HEMI, NOME_DR, LOCOS_FINAL,
   };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else raiz.HLA = api;
@@ -2057,6 +2189,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
         assign: (l.opcoes.assign || []).join(" + "),
         copias: l.dosagem && l.dosagem.classe !== null && l.dosagem.classe !== undefined ? String(l.dosagem.classe) : "",
         liberada: t.estado === "pendente" ? "pendente" : t.alelos.filter(Boolean).join(" + ") || t.estado,
+        assignAmbiguo: !!l.assignMac,
       };
     }
     const drb345 = {};
@@ -2083,7 +2216,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       const E = esp[campo] || {}, O = obt[campo] || {};
       for (const k of new Set([...Object.keys(E), ...Object.keys(O)])) {
         if (!E[k] || !O[k]) { add(secao, k, E[k] ? "presente" : undefined, O[k] ? "presente" : undefined); continue; }
-        for (const c of new Set([...Object.keys(E[k]), ...Object.keys(O[k])]))
+        for (const c of Object.keys(E[k]))   // só os campos que o gabarito tem: campos novos de versões futuras não quebram gabaritos antigos
           if (String(E[k][c]) !== String(O[k][c])) add(secao, `${k} · ${c}`, E[k][c], O[k][c]);
       }
     }
@@ -2168,19 +2301,20 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
   const ROT_CURTO = { identico: "Concordante", principal: "Só 1º genótipo", parcial: "Parcial", campos2: "Só 2 campos", divergente: "Divergente", so_engine: "Só NGSengine", so_assign: "Só Assign", ausente: "não tipado", aprovado: "Aprovado", revisar: "Revisar", rejeitado_engine: "Rejeitado" };
   const ICONE = { identico: "✓", principal: "≈", parcial: "◐", campos2: "2", divergente: "≠", so_engine: "E", so_assign: "A", ausente: "–", aprovado: "✓", revisar: "!", rejeitado_engine: "⛔" };
   const modoEngine = () => !!(E.cons && E.cons.modo === "engine");
-  const FONTES = { engine: "NGSengine", assign: "Assign", manual: "Manual", mac: "NGSengine + API MAC", nt: "NT", nao_liberar: "NT", nenhuma: "—" };
+  const FONTES = { engine: "NGSengine", assign: "Assign", manual: "Manual", mac: "API MAC", nt: "NT", nao_liberar: "NT", nenhuma: "—" };
   const LIBERADAS = ["engine", "assign", "manual", "mac"];
   const EMAIL_MAC_PADRAO = "labhlainca@gmail.com";   // o mesmo usado pelo mac_request_api.py
 
   const E = {
     arquivos: { engine: null, assigns: [], dmr: null },
     engine: null, assigns: [], dmr: null, cons: null,
-    decisoes: {}, hemi: {}, desfazer: [],
-    cfg: { versaoCfg: 2, limites: {}, ignorarNulos: false, revisarAlertaVermelho: true, rejeitadoNT: true, excluir: "1044736", avancar: true, refClasseI: "auto", refClasseII: "auto" },
-    aba: "placa", filtro: "todos", busca: "", aberto: null,
+    decisoes: {}, hemi: {}, ldConf: {}, desfazer: [],
+    cfg: { versaoCfg: 2, limites: {}, ignorarNulos: false, revisarAlertaVermelho: true, rejeitadoNT: true, excluir: "1044736", avancar: true, refClasseI: "auto", refClasseII: "auto", dosagem: true },
+    aba: "genes", gene: null, genFiltro: "todos", selGenes: new Set(), filtro: "todos", busca: "", aberto: null,
     analista: localStorage.getItem("hlaConsenso:analista") || "",
     refLD: null, ldSoIncomuns: false, listaDmr: null, nomeListaDmr: "",
   };
+  const CFG_INICIAL = JSON.stringify(E.cfg);   // configuração de fábrica, para "começar do zero"
   const CHAVE_REF_LD = "hlaConsenso:referenciaLD";
   // referência de LD: 1º o arquivo do repositório (referencia_ld.json na raiz, gerado pelo ld_referencia.py);
   // sem ele (ex.: página aberta direto do disco), uma referência importada antes neste navegador
@@ -2227,9 +2361,50 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     if (!E.cons) return;
     try {
       localStorage.setItem(CHAVE_LS + E.cons.projeto, JSON.stringify({
-        decisoes: E.decisoes, hemi: E.hemi, cfg: E.cfg, atualizado: new Date().toISOString(),
+        decisoes: E.decisoes, hemi: E.hemi, ldConf: E.ldConf, cfg: E.cfg, atualizado: new Date().toISOString(), analista: E.analista, arquivo: E.arquivos.engine ? E.arquivos.engine.nome : "",
       }));
     } catch (e) { console.warn(e); }
+  }
+  function sessoesSalvas() {
+    const out = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith(CHAVE_LS)) continue;
+      let v = null; try { v = JSON.parse(localStorage.getItem(k)); } catch (e) { /* corrompida */ }
+      out.push({ chave: k, projeto: k.slice(CHAVE_LS.length), n: v && v.decisoes ? Object.keys(v.decisoes).length : 0, nh: v && v.hemi ? Object.keys(v.hemi).length : 0, atualizado: v && v.atualizado, analista: v && v.analista });
+    }
+    return out.sort((a, b) => String(b.atualizado).localeCompare(String(a.atualizado)));
+  }
+  function apagarSessao(projeto) { localStorage.removeItem(CHAVE_LS + projeto); }
+  function recomecar() {   // esquece tudo desta corrida: decisões, DRB3/4/5, configuração e o "desfazer"
+    apagarSessao(E.cons.projeto);
+    E.decisoes = {}; E.hemi = {}; E.ldConf = {}; E.desfazer = []; E.cfg = JSON.parse(CFG_INICIAL); E.cfg.dosagem = protocoloInicial() === "captura";
+    recalcular(); render(); toast("Corrida reiniciada do zero: só as sugestões automáticas.");
+  }
+  function desenharSessoes() {
+    const el = $("#sessoes-salvas");
+    if (!el) return;
+    const ss = sessoesSalvas();
+    if (!ss.length) { el.innerHTML = ""; return; }
+    el.innerHTML = `<details><summary>Corridas com análise salva neste navegador (${ss.length})</summary>
+      <div class="sub" style="margin:6px 0">Ao abrir uma destas corridas, o app pergunta se você quer continuar de onde parou ou começar do zero. Apagar aqui não mexe nos arquivos nem nos gabaritos.</div>
+      <table class="tabela-sessoes">${ss.map(x => `<tr><td class="mono">${h(x.projeto)}</td><td>${x.n} decisão(ões)${x.nh ? ` · ${x.nh} DRB3/4/5` : ""}</td><td class="muted">${x.atualizado ? new Date(x.atualizado).toLocaleString("pt-BR") : ""}${x.analista ? " · " + h(x.analista) : ""}</td><td><button class="btn pequeno" data-apagar-sessao="${h(x.projeto)}">Apagar</button></td></tr>`).join("")}</table>
+      <button class="btn pequeno" id="apagar-todas" style="margin-top:6px">Apagar todas</button></details>`;
+    el.querySelectorAll("[data-apagar-sessao]").forEach(b => b.onclick = () => { apagarSessao(b.dataset.apagarSessao); desenharSessoes(); });
+    el.querySelector("#apagar-todas").onclick = () => { if (confirm(`Apagar a análise salva de ${ss.length} corrida(s) neste navegador?`)) { ss.forEach(x => localStorage.removeItem(x.chave)); desenharSessoes(); } };
+  }
+  /** Corrida já analisada neste navegador: continuar ou começar do zero? */
+  function perguntarRetomar(salvo) {
+    const n = Object.keys(salvo.decisoes || {}).length, nh = Object.keys(salvo.hemi || {}).length;
+    const cfgMudou = salvo.cfg && JSON.stringify(Object.assign(JSON.parse(CFG_INICIAL), salvo.cfg)) !== CFG_INICIAL;
+    if (!n && !nh && !cfgMudou) return Promise.resolve("continuar");
+    return new Promise(res => modal(`<h2>Esta corrida já foi analisada neste navegador</h2>
+      <p class="sec">Ficaram salvas ${n} decisão(ões) do analista${nh ? `, ${nh} escolha(s) de DRB3/4/5` : ""}${cfgMudou ? " e ajustes de configuração (limites de QC, referência da dosagem…)" : ""}${salvo.atualizado ? `, alteradas por último em ${new Date(salvo.atualizado).toLocaleString("pt-BR")}${salvo.analista ? " por " + h(salvo.analista) : ""}` : ""}.</p>
+      <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap"><button class="btn" id="ret-zero">Começar do zero (apaga o que foi salvo)</button><button class="btn primario" id="ret-cont">Continuar de onde parei</button></div>`, m => {
+      m.onclick = null; m.dataset.obrigatorio = "1";   // não fecha clicando fora nem com Esc: precisa escolher
+      m.querySelector("#ret-cont").onclick = () => { fecharModal(); res("continuar"); };
+      m.querySelector("#ret-zero").onclick = () => { fecharModal(); res("zero"); };
+    }));
   }
   function lerSalvo(projeto) {
     try { return JSON.parse(localStorage.getItem(CHAVE_LS + projeto) || "null"); } catch (e) { return null; }
@@ -2288,15 +2463,22 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       carregando("Lendo os relatórios do Assign…");
       E.assigns = [];
       for (const a of E.arquivos.assigns) E.assigns.push(HLA.lerAssign(await Arquivos.lerXlsx(a.buffer), a.nome));
-      const salvo = lerSalvo(E.engine.projeto);
-      E.decisoes = {}; E.hemi = {};
+      let salvo = lerSalvo(E.engine.projeto);
+      E.decisoes = {}; E.hemi = {}; E.ldConf = {}; E.desfazer = []; E.cfg = JSON.parse(CFG_INICIAL);
+      if (salvo) {
+        carregando(null);
+        if ((await perguntarRetomar(salvo)) === "zero") { apagarSessao(E.engine.projeto); salvo = null; }
+        carregando("Montando a placa…");
+      }
       if (salvo) {
         E.decisoes = salvo.decisoes || {};
         E.hemi = salvo.hemi || {};
+        E.ldConf = salvo.ldConf || {};
         Object.assign(E.cfg, salvo.cfg || {});
         if (!salvo.cfg || salvo.cfg.versaoCfg !== 2) { E.cfg.ignorarNulos = false; E.cfg.versaoCfg = 2; }   // sessões antigas: mostrar divergências brutas
         if (Object.keys(E.decisoes).length) setTimeout(() => toast(`Retomando a sessão salva: ${Object.keys(E.decisoes).length} decisão(ões) do analista.`), 300);
       }
+      E.cfg.dosagem = protocoloInicial() === "captura";   // escolha da tela inicial vale para esta abertura
       recalcular();
       $("#tela-inicio").classList.add("hidden");
       $("#tela-app").classList.remove("hidden");
@@ -2309,9 +2491,22 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     } finally { carregando(null); }
   }
 
+  /** Frequência de um alelo na referência local (legado de doadores) — só os locos da referência de LD. */
+  function contarAleloRef(lc, alelo) {
+    const P = Object.values(E.refLD.pares).find(p => p.locos.includes(lc));
+    if (!P) return null;
+    const n = LD.normalizar(lc, alelo);
+    if (!n || n.mac) return null;
+    const total = 2 * P.n, f = (P.alelos[lc] || {})[n.alelo] || 0;
+    return { alelo: n.alelo, n: f * total, total };
+  }
+  function protocoloInicial() {
+    const r = document.querySelector('input[name="protocolo"]:checked');
+    return r ? r.value : (localStorage.getItem("hlaConsenso:protocolo") || "captura");
+  }
   function recalcular() {
     const lim = Object.assign({}, HLA.LIMITES_PADRAO, E.cfg.limites || {});
-    const cfg = Object.assign({}, E.cfg, E.refLD ? { checarLD: g => LD.checar(E.refLD, g, lim.ldLimiteRaro) } : {});
+    const cfg = Object.assign({}, E.cfg, E.refLD ? { checarLD: g => LD.checar(E.refLD, g, lim.ldLimiteRaro), contarAlelo: contarAleloRef } : {});
     E.cons = HLA.consolidar(E.engine, E.assigns, cfg);
     E.porChave = new Map(E.cons.linhas.map(l => [l.chave, l]));
   }
@@ -2323,7 +2518,9 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     if (lin.sugestao.automatica) return { fonte: lin.sugestao.fonte, automatica: true };
     return null;
   }
-  const pendente = lin => !efetiva(lin);
+  // Assign escolhido, mas ambíguo (mais de um genótipo): fica pendente até obter o código NMDP na API MAC
+  const aguardaMac = lin => { const d = E.decisoes[lin.chave]; return !!(d && d.fonte === "assign" && lin.assignMac && !d.semCodigo); };
+  const pendente = lin => !efetiva(lin) || aguardaMac(lin);
   function decidir(lin, dados, silencioso) {
     E.desfazer.push({ chave: lin.chave, antes: E.decisoes[lin.chave] || null });
     if (dados === null) delete E.decisoes[lin.chave];
@@ -2371,7 +2568,8 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
   function render() {
     renderTopo();
     const app = $("#tela-app");
-    if (E.aba === "placa") app.innerHTML = renderKpis() + renderPlaca();
+    if (E.aba === "genes") app.innerHTML = renderKpis() + renderGenes();
+    else if (E.aba === "placa") app.innerHTML = renderKpis() + renderPlaca();
     else if (E.aba === "revisao") app.innerHTML = renderKpis() + renderRevisao();
     else if (E.aba === "qualidade") app.innerHTML = renderQualidade();
     else if (E.aba === "hemi") app.innerHTML = renderHemi();
@@ -2399,6 +2597,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       <span class="chip ${E.refLD ? "" : "alerta"}">${E.refLD ? `LD: referência de ${Math.max(...Object.values(E.refLD.pares).map(p => p.n))} doadores` : "LD: sem referência"}</span></div>`;
     const nh = HLA.analisarHemizigose(E.cons, E.decisoes).reduce((n, a) => n + HLA.HEMI.filter(lc => a.locos[lc].conflito && E.hemi[a.chave + "|" + lc] === undefined).length, 0);
     const ch = $("#cont-hemi"); if (ch) { ch.textContent = nh; ch.classList.toggle("zero", nh === 0); }
+    const cl = $("#cont-ld"); if (cl) { const n = E.refLD ? pendenciasLD().length : 0; cl.textContent = n; cl.classList.toggle("zero", n === 0); }
     const np = E.cons.linhas.filter(pendente).length;
     const c = $("#cont-pend");
     c.textContent = np; c.classList.toggle("zero", np === 0);
@@ -2462,6 +2661,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
   function marcaDecisao(lin) {
     const ef = efetiva(lin);
     if (!ef) return `<span class="dec pend" title="Pendente de decisão">!</span>`;
+    if (aguardaMac(lin)) return `<span class="dec pend" title="Assign escolhido · aguardando o código NMDP na API MAC">A?</span>`;
     if (ef.fonte === "nenhuma") return "";
     if (ef.automatica && ef.fonte === "nt") return `<span class="dec nao" title="Rejeitado no NGSengine: sai como NT">NT</span>`;
     if (ef.automatica) return `<span class="dec ok" title="Liberado automaticamente (NGSengine)">auto</span>`;
@@ -2472,7 +2672,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
   function alelosCelula(lin) {
     const t = HLA.tipagemLiberada(lin, E.decisoes[lin.chave]);
     let al = t.alelos;
-    if (!al[0] && !al[1]) al = lin.opcoes.engine || lin.opcoes.assign || ["", ""];
+    if (!al[0] && !al[1]) al = (aguardaMac(lin) && lin.opcoes.assign) || lin.opcoes.engine || lin.opcoes.assign || ["", ""];
     return al.map(semPrefixo);
   }
   function celula(lin) {
@@ -2484,7 +2684,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     const novo = lin.qc.some(q => q.metrica === "novo" && q.nivel === "erro");
     const qc = st === "ausente" ? "" : lin.qcNivel === "erro" ? `<span class="qcdot erro" title="Alerta vermelho de QC"></span>` : lin.qcNivel === "aviso" ? `<span class="qcdot aviso" title="Alerta amarelo de QC"></span>` : "";
     const al = st === "ausente" ? [] : estado === "nt" ? ["NT", ""] : alelosCelula(lin);
-    return `<td><button class="cel st-${st}${rej ? " rej" : ""}${lin.semMac && pendente(lin) ? " semmac" : ""}${vis ? "" : " apagada"}${E.aberto === lin.chave ? " sel" : ""}" data-chave="${h(lin.chave)}"
+    return `<td><button class="cel st-${st}${rej ? " rej" : ""}${(lin.semMac && pendente(lin)) || aguardaMac(lin) ? " semmac" : ""}${vis ? "" : " apagada"}${E.aberto === lin.chave ? " sel" : ""}" data-chave="${h(lin.chave)}"
       title="${h(HLA.STATUS[st].rotulo + (rej ? " · rejeitado no NGSengine" : ""))}" aria-label="${h(lin.id + " " + lin.locus + ": " + HLA.STATUS[st].rotulo)}">
       <span class="ico">${novo ? `<span class="qcdot novo" title="Possível alelo novo"></span>` : ""}${qc}${st !== "ausente" ? marcaDecisao(lin) : ""}</span>
       ${st === "ausente" ? `<span class="t">não tipado</span>` : `<span class="t">${h(al[0] || "")}</span><span class="t">${h(al[1] || "")}</span>
@@ -2508,15 +2708,202 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     return `<div class="filtros">
         <input type="search" id="busca" placeholder="Buscar amostra…" value="${h(E.busca)}">
         <div class="seg" id="seg-filtro">${filtros.map(([k, r]) => `<button data-f="${k}" aria-pressed="${E.filtro === k}">${r}</button>`).join("")}</div>
-        ${pendentesMac().length ? `<button class="btn pequeno" data-mac-lote title="Consulta a API MAC do NMDP para todas as tipagens pendentes com “?” no código">“?” NMDP: consultar ${pendentesMac().length} na API MAC</button>` : ""}
+        ${pendentesMac().length ? `<button class="btn pequeno" data-mac-lote title="Consulta a API MAC do NMDP para todas as tipagens pendentes sem código NMDP">Sem código NMDP: consultar ${pendentesMac().length} na API MAC</button>` : ""}
         <span class="muted" style="margin-left:auto">Clique numa tipagem para comparar e decidir · <kbd>?</kbd> atalhos</span>
       </div>
       <div class="legenda">${legenda}<span><i class="qcdot erro"></i>QC crítico</span><span><i class="qcdot aviso"></i>QC atenção</span><span><i class="qcdot novo"></i>alelo novo?</span><span><span class="dec pend">!</span>pendente</span></div>
       <div class="placa-wrap"><table class="placa"><thead><tr><th class="amostra-h">Amostra</th>${locos.map(l => `<th>${h(l.replace("HLA-", ""))}</th>`).join("")}</tr></thead><tbody>${linhas}</tbody></table></div>`;
   }
 
+
+  // ================================================================ revisão por gene (tela principal)
+  /* Uma aba por gene; linhas = amostras; colunas lado a lado: NGSengine | Assign | liberado | alertas.
+     Clicar na coluna do software libera aquela tipagem; caixas de seleção para decidir em lote. */
+  const ROT_QC = { profMin: "Profundidade", sinalRuido: "Sinal/ruído", ruidoMax: "Ruído", segBaseMin: "2ª base", mapPct: "Map %", interrogacoes: "Posição ?",
+    novo: "Alelo novo?", avisoEngine: "Aviso NGSengine", q30: "Q30", cobertura: "Cobertura", balanco: "Balanço", dosagem: "Dosagem", ld: "LD" };
+  function genesPresentes() { return E.cons.locos.filter(lc => E.cons.linhas.some(l => l.locus === lc && (l.engine || l.assign))); }
+  function linhasDoGene(lc) { return E.cons.linhas.filter(l => l.locus === lc).sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true })); }
+  const temAlerta = l => l.qcNivel === "erro" || l.qcNivel === "aviso" || l.semMac || (!!l.assignMac && aguardaMac(l)) || (l.ldAlertas || []).some(x => x.nivel !== "info");
+  function filtrarGene(ls) {
+    const f = E.genFiltro;
+    if (f === "pendentes") return ls.filter(pendente);
+    if (f === "divergencias") return ls.filter(l => !["identico", "aprovado", "ausente"].includes(l.comp.status));
+    if (f === "alertas") return ls.filter(temAlerta);
+    if (f === "rejeitados") return ls.filter(ehRej);
+    return ls;
+  }
+  function chipsAlerta(l, hemiInfo) {
+    const out = [];
+    const chip = (cls, txt, tit) => out.push(`<span class="gv-chip ${cls}" title="${h(tit || txt)}">${h(txt)}</span>`);
+    if (ehRej(l)) chip("erro", "⛔ Rejeitado", `Locus ${l.engine.status || "não aprovado"} no NGSengine`);
+    if (l.semMac) chip("aviso", "“?” NMDP", `Código NMDP incompleto no NGSengine: ${l.engine.nmdp1} + ${l.engine.nmdp2}`);
+    if (l.assignMac) chip(aguardaMac(l) ? "aviso" : "info", `Assign: ${l.assignMac.genotipos} genótipos`, aguardaMac(l) ? "Assign escolhido: aguardando o código NMDP na API MAC" : "O Assign tem mais de um genótipo: se for liberado, precisa de código NMDP (API MAC)");
+    const vistos = new Set();
+    for (const q of l.qc) {
+      if (q.nivel === "info" && !["edicoes", "nulo"].includes(q.metrica)) continue;
+      const k = q.metrica + q.nivel; if (vistos.has(k)) continue; vistos.add(k);
+      const txt = q.metrica === "edicoes" ? "Edições" : q.metrica === "nulo" ? (q.nivel === "info" ? "Nulo nas alternativas" : "Alelo nulo") : q.metrica === "raro" ? (/sem registro/.test(q.texto) ? "Alelo sem registro" : "Alelo raro") : ROT_QC[q.metrica] || q.metrica;
+      chip(q.nivel, txt, q.texto);
+    }
+    // LD: só informativo aqui (a conferência é feita na etapa Ligação, com os dois genes juntos)
+    for (const x of l.ldAlertas || []) if (x.nivel !== "info") chip("ld", /nunca/.test(x.texto) ? "LD: nunca visto" : /sem registro/.test(x.texto) ? "LD: alelo sem registro" : "LD: incomum", x.texto + " — confira na etapa Ligação");
+    if (hemiInfo) {
+      if (hemiInfo.conflito) chip("erro", "DRB1 × cópias", hemiInfo.conflito);
+      else if (hemiInfo.tipado) chip("info", `${hemiInfo.copias} cópia${hemiInfo.copias === 1 ? "" : "s"}`, hemiInfo.motivo || "Conferência DRB3/4/5");
+    }
+    return out.join("") || `<span class="muted" style="font-size:12px">—</span>`;
+  }
+  function renderGenes() {
+    const genes = genesPresentes();
+    if (!E.gene || !genes.includes(E.gene)) E.gene = genes[0];
+    const lc = E.gene, todas = linhasDoGene(lc);
+    const hemi0 = HLA.HEMI.includes(lc) ? new Map(HLA.analisarHemizigose(E.cons, E.decisoes).map(a => [a.chave, a.locos[lc]])) : null;
+    // não tipado em nenhum software, sem decisão e sem conflito com o DRB1: vai para uma linha compacta no fim
+    const vazia = l => l.comp.status === "ausente" && !(l.engine && l.opcoes.engine) && !l.opcoes.assign && !E.decisoes[l.chave] && !(hemi0 && hemi0.get(l.chaveAmostra) && hemi0.get(l.chaveAmostra).conflito);
+    const naoTipadas = todas.filter(vazia);   // mostradas na tabela como "não tipado", no fim do filtro "Todas"
+    const ls = filtrarGene(todas.filter(l => !vazia(l))).concat(E.genFiltro === "todos" ? naoTipadas : []);
+    const soE = modoEngine();
+    const hemi = hemi0;
+    for (const k of [...E.selGenes]) if (!E.porChave.has(k) || E.porChave.get(k).locus !== lc) E.selGenes.delete(k);
+    const sel = [...E.selGenes].map(k => E.porChave.get(k)).filter(Boolean);
+    const nMacGene = pendentesMac().filter(l => l.locus === lc).length;
+    const abas = genes.map(g => {
+      const lsG = E.cons.linhas.filter(l => l.locus === g), np = lsG.filter(pendente).length;
+      return `<button class="gv-aba" data-gene="${h(g)}" aria-pressed="${g === lc}">${h(g.replace("HLA-", ""))}${np ? `<span class="cont" title="${np} pendente(s)">${np}</span>` : `<span class="ok-g" title="sem pendências">✓</span>`}</button>`;
+    }).join("");
+    const filtros = [["todos", `Todas (${todas.length})`], ["pendentes", `Pendentes (${todas.filter(pendente).length})`], ["divergencias", soE ? "Revisar" : "Divergências"], ["alertas", "Com alertas"], ["rejeitados", `Rejeitados (${todas.filter(ehRej).length})`]];
+    const idx = genes.indexOf(lc), prox = genes[idx + 1];
+    const linhas = ls.map(l => {
+      const e = l.engine, a = l.assign, ef = efetiva(l), d = E.decisoes[l.chave];
+      const fonte = ef ? ef.fonte : null;
+      const daAssign = fonte === "assign" || (fonte === "mac" && d && d.origem === "assign");
+      const daEngine = fonte === "engine" || (fonte === "mac" && !(d && d.origem === "assign"));
+      const hi = hemi ? hemi.get(l.chaveAmostra) : null;
+      const copias = hi ? (E.hemi[l.chaveAmostra + "|" + lc] !== undefined ? E.hemi[l.chaveAmostra + "|" + lc] : hi.sugestao) : null;
+      const t = HLA.tipagemLiberada(l, d);
+      let lib = t.estado === "nt" ? ["NT", "NT"] : t.alelos.slice();
+      if (hi && t.estado !== "nt" && t.estado !== "pendente") lib = HLA.aplicarCopias(lib, copias);
+      const pend = pendente(l);
+      const nGenE = l.comp.paresEngine ? l.comp.paresEngine.length : e && e.glConclusiva ? e.glConclusiva.split("|").length : 0;
+      const nGenA = l.comp.paresAssign ? l.comp.paresAssign.length : 0;
+      const al2 = v => `<span class="a">${h(semPrefixo(v[0]) || "—")}</span><span class="a">${h(semPrefixo(v[1]) || "")}</span>`;
+      const st = l.comp.status;
+      const celE = e && l.opcoes.engine
+        ? `<button class="gv-sw${daEngine ? " escolhido" : ""}${ehRej(l) ? " rej" : ""}" data-gv="engine" data-chave="${h(l.chave)}" title="${h((e.glConclusiva || e.glResultado || "") + "\nClique para liberar o NGSengine")}">${al2(l.opcoes.engine)}<span class="s">${ehRej(l) ? "⛔ rejeitado" : e.status === "Approved" ? "aprovado" : h(e.status || "sem revisão")}${nGenE > 1 ? ` · ${nGenE} genótipos` : ""}${fonte === "mac" && !daAssign ? " · MAC" : ""}</span></button>`
+        : `<span class="gv-vazio">${e ? "sem tipagem" : "ausente"}</span>`;
+      const celA = soE ? "" : `<td>${a && l.opcoes.assign
+        ? `<button class="gv-sw lado${daAssign ? " escolhido" : ""}" data-gv="assign" data-chave="${h(l.chave)}" title="${h((a.gl || "") + "\nClique para liberar o Assign")}">${al2(l.opcoes.assign)}<span class="s">${nGenA > 1 ? `${nGenA} genótipos${l.assignMac ? " → API MAC" : ""}` : "1 genótipo"}${daAssign && fonte === "mac" ? " · MAC" : ""}</span></button>`
+        : `<span class="gv-vazio">${a ? "não tipado" : "ausente"}</span>`}</td>`;
+      // GLString de cada software: um genótipo por linha (3 campos), verde = presente nos dois softwares
+      const glCel = (pares, bruta, quem) => {
+        const lista = pares || (bruta ? String(bruta).split(quem === "assign" ? "/" : "|").map(g => g.replace(/\s+/g, "")).filter(Boolean) : []);
+        if (!lista.length) return `<td class="gl"><span class="gv-vazio">—</span></td>`;
+        const comuns = new Set(l.comp.comuns || []), MAX = 4;
+        const linha = p => `<div class="g${l.comp.comuns ? (comuns.has(p) ? " comum" : " exclusivo") : ""}">${h(p.split("+").map(semPrefixo).join(" + "))}</div>`;
+        return `<td class="gl" title="${h(bruta || "")}">${lista.slice(0, MAX).map(linha).join("")}${lista.length > MAX ? `<div class="mais-g">+${lista.length - MAX} genótipo(s)</div>` : ""}</td>`;
+      };
+      const glE = e ? glCel(l.comp.paresEngine, e.glConclusiva || e.glResultado, "engine") : `<td class="gl"><span class="gv-vazio">—</span></td>`;
+      const glA = soE ? "" : a ? glCel(l.comp.paresAssign, a.gl, "assign") : `<td class="gl"><span class="gv-vazio">—</span></td>`;
+      const marca = st === "ausente" && !e ? "" : marcaDecisao(l);
+      return `<tr class="${pend ? "pend" : ""}${E.aberto === l.chave ? " sel" : ""}${st === "ausente" && !l.opcoes.engine && !l.opcoes.assign ? " vazia" : ""}">
+        <td class="ck"><input type="checkbox" data-sel="${h(l.chave)}" ${E.selGenes.has(l.chave) ? "checked" : ""} aria-label="selecionar ${h(l.id)}"></td>
+        <td class="am"><button class="gv-am" data-abrir="${h(l.chave)}" title="Abrir detalhes (métricas, genótipos, manual)">${h(l.id)}</button></td>
+        ${soE ? "" : `<td><span class="badge st-${st} gv-st" title="${h(HLA.STATUS[st].rotulo)}">${ICONE[st]} ${h(ROT_CURTO[st])}</span></td>`}
+        ${glE}<td>${celE}</td>${glA}${celA}
+        <td class="nt"><button class="gv-nt${t.estado === "nt" ? " escolhido" : ""}" data-gv="nt" data-chave="${h(l.chave)}" title="${t.estado === "nt" ? (d && (d.fonte === "nt" || d.fonte === "nao_liberar") ? "NT escolhido pelo analista: clique de novo para voltar à sugestão" : "NT automático (rejeitado no NGSengine)") : "Liberar como NT (não tipado)"}">NT</button></td>
+        <td><button class="gv-lib${pend ? " pend" : ""}" data-abrir="${h(l.chave)}" title="${h(ef ? (ef.automatica ? "Liberado automaticamente: " + l.sugestao.motivo : "Decisão do analista") : l.sugestao.motivo)}"><span class="mk">${marca}</span>${pend ? `<span class="a muted">${aguardaMac(l) ? "aguardando API MAC" : "decidir"}</span>` : t.estado === "nt" ? `<span class="a" style="color:var(--critical)">NT</span>` : !lib[0] && !lib[1] ? `<span class="a muted">não tipado</span>` : al2(lib)}</button></td>
+        <td class="fl">${st === "ausente" && !e ? "" : chipsAlerta(l, hi && (hi.tipado || hi.esperado) ? { conflito: E.hemi[l.chaveAmostra + "|" + lc] === undefined ? hi.conflito : "", tipado: hi.tipado, copias, motivo: hi.motivo } : null)}</td></tr>`;
+    }).join("");
+    const nPendG = todas.filter(pendente).length;
+    return `<div class="gv-abas" role="tablist">${abas}</div>
+      <div class="gv-barra">
+        <div class="seg" id="gv-filtro">${filtros.map(([k, r]) => `<button data-gf="${k}" aria-pressed="${E.genFiltro === k}">${r}</button>`).join("")}</div>
+        ${nMacGene ? `<button class="btn pequeno" data-mac-lote>Sem código NMDP: consultar ${pendentesMac().length} na API MAC</button>` : ""}
+        <span class="muted" style="margin-left:auto;font-size:12.5px">Clique no resultado de um software para liberá-lo · no nº da amostra para os detalhes · verde = genótipo presente nos dois softwares · <kbd>[</kbd> <kbd>]</kbd> troca de gene</span>
+      </div>
+      <div class="gv-lote ${sel.length ? "ativo" : ""}">
+        <span><b>${sel.length}</b> selecionada(s)</span>
+        <button class="btn pequeno" data-gsel="pendentes">Selecionar pendentes</button>
+        <button class="btn pequeno" data-gsel="visiveis">Todas as visíveis</button>
+        ${sel.length ? `<button class="btn pequeno" data-gsel="nenhuma">Limpar</button><span class="sep"></span>
+        <button class="btn pequeno primario" data-glote="engine">Liberar NGSengine</button>
+        ${soE ? "" : `<button class="btn pequeno primario" data-glote="assign">Liberar Assign</button>`}
+        <button class="btn pequeno" data-glote="nt">NT</button>
+        <button class="btn pequeno" data-glote="limpar">Voltar à sugestão</button>` : ""}
+      </div>
+      <div class="gv-wrap"><table class="gv">
+        <thead><tr><th class="ck"><input type="checkbox" id="gv-todas" title="Selecionar todas as visíveis"></th><th>Amostra</th>${soE ? "" : "<th>Comparação</th>"}<th class="sw-e">NGSengine · GLString</th><th class="sw-e">NGSengine · resultado</th>${soE ? "" : `<th class="sw-a">Assign · GLString</th><th class="sw-a">Assign · resultado</th>`}<th></th><th>Resultado final</th><th>Alertas</th></tr></thead>
+        <tbody>${linhas || `<tr><td colspan="11" class="muted" style="padding:18px">Nenhuma amostra neste filtro.</td></tr>`}</tbody></table></div>
+
+      <div class="gv-rodape">${nPendG ? `<span class="muted">${nPendG} pendente(s) em ${h(lc)}</span>` : `<span style="color:var(--good);font-weight:600">✓ ${h(lc)} sem pendências</span>`}
+        ${prox ? `<button class="btn ${nPendG ? "" : "primario"}" data-gene="${h(prox)}">Próximo gene: ${h(prox.replace("HLA-", ""))} →</button>` : `<button class="btn ${E.cons.linhas.some(pendente) ? "" : "primario"}" data-ir="hemi">Próxima etapa: 2 · DRB3/4/5 →</button>`}</div>`;
+  }
+  function decidirRapido(l, fonte) {
+    if (fonte === "nt") {
+      const d = E.decisoes[l.chave];
+      if (d && (d.fonte === "nt" || d.fonte === "nao_liberar")) { decidir(l, null); return toast(`${l.id} · ${l.locus}: voltou à sugestão automática`); }
+      if (!d && l.sugestao.automatica && l.sugestao.fonte === "nt") return toast(`${l.id} · ${l.locus}: já sai como NT (rejeitado no NGSengine)`);
+      return garantirAnalista(() => { decidir(l, { fonte: "nt", obs: "" }); toast(`${l.id} · ${l.locus}: NT`); });
+    }
+    if (fonte === "engine" && !l.opcoes.engine) return toast("NGSengine não tem tipagem para liberar neste locus.");
+    if (fonte === "engine" && l.semMac) return toast(`${l.id}: o código NMDP do NGSengine está incompleto (“?”). Abra os detalhes e use “Consultar API MAC”, ou libere o Assign.`);
+    if (fonte === "assign" && !l.opcoes.assign) return toast("Assign não tem tipagem para liberar neste locus.");
+    garantirAnalista(() => {
+      decidir(l, { fonte, obs: "" });
+      toast(`${l.id} · ${l.locus}: ${FONTES[fonte]}${fonte === "assign" && l.assignMac ? ` · ${l.assignMac.genotipos} genótipos → aguardando a API MAC` : ""}`);
+    });
+  }
+  function decidirLoteGene(acao) {
+    const ls = [...E.selGenes].map(k => E.porChave.get(k)).filter(Boolean);
+    if (!ls.length) return;
+    let ok = ls, pulados = [];
+    if (acao === "engine") { ok = ls.filter(l => l.opcoes.engine && !l.semMac); pulados = ls.filter(l => !ok.includes(l)); }
+    if (acao === "assign") { ok = ls.filter(l => l.opcoes.assign); pulados = ls.filter(l => !ok.includes(l)); }
+    const amb = acao === "assign" ? ok.filter(l => l.assignMac).length : 0;
+    const rot = { engine: "Liberar NGSengine", assign: "Liberar Assign", nt: "NT", limpar: "Voltar à sugestão automática" }[acao];
+    modal(`<h2>${h(rot)} em ${ok.length} amostra(s) de ${h(E.gene)}?</h2>
+      <p class="sec">Amostras: ${ok.map(l => h(l.id)).join(", ") || "—"}</p>
+      ${pulados.length ? `<p>${pulados.length} ficam como estão (${acao === "engine" ? "sem tipagem do NGSengine ou com “?” no código NMDP" : "sem tipagem do Assign"}): ${pulados.map(l => h(l.id)).join(", ")}</p>` : ""}
+      ${amb ? `<p>${amb} têm mais de um genótipo no Assign e ficam pendentes até obter o código NMDP.</p><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mac-ja" checked> Consultar a API MAC para essas em seguida</label>` : ""}
+      ${acao === "limpar" ? "" : `<textarea class="obs" id="obs-lote" placeholder="Observação aplicada a todas (opcional)"></textarea>`}
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" id="cancelar">Cancelar</button><button class="btn primario" id="confirmar" ${ok.length ? "" : "disabled"}>Confirmar</button></div>`, m => {
+      m.querySelector("#cancelar").onclick = fecharModal;
+      m.querySelector("#confirmar").onclick = () => garantirAnalista(() => {
+        const macJa = !!(m.querySelector("#mac-ja") && m.querySelector("#mac-ja").checked);
+        const obs = m.querySelector("#obs-lote") ? m.querySelector("#obs-lote").value : "";
+        for (const l of ok) decidir(l, acao === "limpar" ? null : { fonte: acao, obs: obs || `Decisão em lote (${E.gene})` }, true);
+        E.selGenes.clear(); fecharModal(); render();
+        toast(`${ok.length} amostra(s) de ${E.gene}: ${rot}${amb ? ` · ${amb} aguardando a API MAC` : ""}`);
+        if (macJa && amb) macEmLote();
+      });
+    });
+  }
+  // cabeçalho da tabela travado ao rolar, logo abaixo da barra de seleção (quando ela está ativa e travada)
+  function ajustarCabecalhoGenes() {
+    const l = document.querySelector(".gv-lote.ativo");
+    document.documentElement.style.setProperty("--gv-lote-h", (l ? l.offsetHeight : 0) + "px");
+  }
+  function ligarGenes(app) {
+    app.querySelectorAll("[data-gene]").forEach(b => b.onclick = () => { E.gene = b.dataset.gene; E.selGenes.clear(); render(); window.scrollTo({ top: 0 }); });
+    app.querySelectorAll("[data-gf]").forEach(b => b.onclick = () => { E.genFiltro = b.dataset.gf; render(); });
+    app.querySelectorAll("[data-gv]").forEach(b => b.onclick = () => decidirRapido(E.porChave.get(b.dataset.chave), b.dataset.gv));
+    app.querySelectorAll("[data-abrir]").forEach(b => b.onclick = () => abrirPainel(b.dataset.abrir));
+    app.querySelectorAll("[data-sel]").forEach(c => c.onchange = () => { if (c.checked) E.selGenes.add(c.dataset.sel); else E.selGenes.delete(c.dataset.sel); render(); });
+    const visiveis = () => [...app.querySelectorAll("[data-sel]")].map(c => c.dataset.sel);
+    const todas = app.querySelector("#gv-todas");
+    if (todas) { const v = visiveis(); todas.checked = v.length > 0 && v.every(k => E.selGenes.has(k)); todas.onchange = () => { visiveis().forEach(k => (todas.checked ? E.selGenes.add(k) : E.selGenes.delete(k))); render(); }; }
+    app.querySelectorAll("[data-gsel]").forEach(b => b.onclick = () => {
+      if (b.dataset.gsel === "nenhuma") E.selGenes.clear();
+      else if (b.dataset.gsel === "visiveis") visiveis().forEach(k => E.selGenes.add(k));
+      else visiveis().forEach(k => { if (pendente(E.porChave.get(k))) E.selGenes.add(k); });
+      render();
+    });
+    app.querySelectorAll("[data-glote]").forEach(b => b.onclick = () => decidirLoteGene(b.dataset.glote));
+  }
+
   // ================================================================ painel de decisão
   function ordemNavegacao() {
+    if (E.aba === "genes" && E.gene) return filtrarGene(linhasDoGene(E.gene)).filter(l => l.comp.status !== "ausente" || l.opcoes.engine || l.opcoes.assign);
     const locos = E.cons.locos;
     const out = [];
     for (const a of amostrasOrdenadas()) for (const lc of locos) { const l = a.linhas[lc]; if (l && l.comp.status !== "ausente" && (E.aba !== "placa" || linhaVisivel(l))) out.push(l); }
@@ -2563,9 +2950,11 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     const ex = e ? e.regioes["Exon+"] || e.regioes["Amplicon"] || {} : {};
     const opc = lin.opcoes;
     const fonteSel = ef ? ef.fonte : null;
-    const prev = f => { const t = HLA.tipagemLiberada(lin, { fonte: f, alelo1: d && d.alelo1, alelo2: d && d.alelo2 }); return t.alelos.filter(Boolean).join(" + ") || "—"; };
+    const prev = f => { const t = HLA.tipagemLiberada(lin, { fonte: f, alelo1: d && d.alelo1, alelo2: d && d.alelo2, semCodigo: true }); return (t.alelos.filter(Boolean).join(" + ") || "—") + (f === "assign" && lin.assignMac ? ` · ${lin.assignMac.genotipos} genótipos → API MAC` : ""); };
     const rev = e && e.revisoes.length ? e.revisoes.map(r => `${r.acao === "Approve" ? "aprovado" : r.acao === "Reject" ? "rejeitado" : h(r.acao)} por ${h(r.nome)} (${h(r.nivel)}) ${r.quando ? new Date(r.quando).toLocaleString("pt-BR") : ""}${r.comentario ? " — “" + h(r.comentario) + "”" : ""}`).join("<br>") : "";
-    const temQ = !!lin.semMac;
+    const aguarda = aguardaMac(lin);
+    const temQ = (!!lin.semMac && !(d && d.fonte === "assign")) || aguarda || (d && d.fonte === "mac");
+    const fm = temQ && (aguarda || lin.engine) ? fonteMac(lin) : null;
     const lista = ordemNavegacao(), pos = lista.findIndex(l => l.chave === chave);
     const motivoDecisao = ef && ef.automatica ? `Liberado automaticamente: ${lin.sugestao.motivo}.` : lin.sugestao.motivo;
     p.innerHTML = `
@@ -2620,9 +3009,12 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
           <button class="btn primario pequeno" id="salvar-manual">Salvar</button>
         </div>
         <textarea class="obs" id="obs" placeholder="Observação (vai para o relatório de conferência)">${h(d ? d.obs || "" : "")}</textarea>
-        ${temQ ? `<div class="aviso-imgt" style="margin-top:8px"><b>Código NMDP incompleto:</b> ${h(e.nmdp1)} + ${h(e.nmdp2)}. Como no app anterior, a ambiguidade (TypingResult/GLString) é enviada à API MAC do NMDP para obter o código.
-          <div class="manual"><input id="mac-email" title="e-mail enviado à API MAC" value="${h(localStorage.getItem("hlaConsenso:macEmail") || EMAIL_MAC_PADRAO)}" style="font-family:var(--sans)"><button class="btn primario pequeno" id="bt-mac">Consultar API MAC</button></div>
-          <div class="historico" id="mac-res">${d && d.fonte === "mac" ? `Código obtido: <span class="mono">${h(d.alelo1)} + ${h(d.alelo2)}</span>` : `IMGT/HLA ${h((e.imgt.match(/\d+\.\d+\.\d+/) || [""])[0])} · ${h(String((e.glResultado || "").length))} caracteres de GLString`}</div></div>` : ""}
+        ${temQ && fm ? `<div class="aviso-imgt" style="margin-top:8px">${d && d.fonte === "mac" ? `<b>Código NMDP obtido na API MAC</b> a partir da ambiguidade do ${d.origem === "assign" ? "Assign" : "NGSengine"}.`
+            : aguarda ? `<b>Assign escolhido, mas ambíguo:</b> a aba Ambiguities tem ${lin.assignMac.genotipos} genótipos possíveis e o Summary mostra só o primeiro. A tipagem fica pendente até obter o código NMDP: a ambiguidade do Assign (convertida para GL) é enviada à API MAC.`
+            : `<b>Código NMDP incompleto:</b> ${h(e.nmdp1)} + ${h(e.nmdp2)}. Como no app anterior, a ambiguidade (TypingResult/GLString) é enviada à API MAC do NMDP para obter o código.`}
+          ${d && d.fonte === "mac" ? "" : `<div class="manual"><input id="mac-email" title="e-mail enviado à API MAC" value="${h(localStorage.getItem("hlaConsenso:macEmail") || EMAIL_MAC_PADRAO)}" style="font-family:var(--sans)"><button class="btn primario pequeno" id="bt-mac">Consultar API MAC</button></div>`}
+          ${aguarda ? `<div class="historico"><a href="#" id="assign-sem-codigo">Liberar o Summary do Assign assim mesmo, sem código NMDP</a></div>` : ""}
+          <div class="historico" id="mac-res">${d && d.fonte === "mac" ? `Código: <span class="mono">${h(d.alelo1)} + ${h(d.alelo2)}</span>` : `IMGT/HLA ${h(fm.imgt)} · GL enviada: <span class="mono" style="word-break:break-all">${h(fm.gl.length > 220 ? fm.gl.slice(0, 220) + "…" : fm.gl)}</span>`}</div></div>` : ""}
         ${d ? `<div class="historico">Decidido por <b>${h(d.usuario)}</b> em ${new Date(d.quando).toLocaleString("pt-BR")} · <a href="#" id="limpar-dec">voltar à sugestão automática</a></div>` : ""}
 
         <div class="rot-pequeno" style="margin-top:16px">Qualidade</div>
@@ -2652,9 +3044,33 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       </div>`;
     p.classList.add("aberto");
     p.setAttribute("aria-hidden", "false");
+    document.body.classList.add("painel-aberto");
+    ajustarTopoPainel();
+    if (!p.querySelector(".painel-alca")) p.insertAdjacentHTML("afterbegin", `<div class="painel-alca" title="Arraste para mudar a largura"></div>`);
+    ligarAlca(p);
     ligarPainel(p, lin);
+    if (E.aba === "genes") { document.querySelectorAll("table.gv tr.sel").forEach(r => r.classList.remove("sel")); const b = document.querySelector(`table.gv [data-abrir="${CSS.escape(chave)}"]`); if (b) { const tr = b.closest("tr"); tr.classList.add("sel"); if (!semFoco) tr.scrollIntoView({ block: "nearest" }); } }
   }
+  /* O painel fica ao lado do conteúdo (empurra a tela) em vez de cobri-lo; largura ajustável pela alça. */
+  function ajustarTopoPainel() { document.documentElement.style.setProperty("--topo-h", ($(".topo") ? $(".topo").offsetHeight : 0) + "px"); }
+  (function () { const w = parseInt(localStorage.getItem("hlaConsenso:painelW") || "", 10); if (w) document.documentElement.style.setProperty("--painel-w", w + "px"); })();
+  function ligarAlca(p) {
+    const alca = p.querySelector(".painel-alca");
+    if (!alca || alca.dataset.ok) return;
+    alca.dataset.ok = "1";
+    alca.onmousedown = ev => {
+      ev.preventDefault(); document.body.classList.add("arrastando");
+      const mover = e => { const w = Math.max(380, Math.min(window.innerWidth * 0.75, window.innerWidth - e.clientX)); document.documentElement.style.setProperty("--painel-w", Math.round(w) + "px"); };
+      const soltar = () => { document.removeEventListener("mousemove", mover); document.removeEventListener("mouseup", soltar); document.body.classList.remove("arrastando");
+        localStorage.setItem("hlaConsenso:painelW", parseInt(getComputedStyle(document.documentElement).getPropertyValue("--painel-w"), 10) || 560); };
+      document.addEventListener("mousemove", mover); document.addEventListener("mouseup", soltar);
+    };
+    alca.ondblclick = () => { document.documentElement.style.setProperty("--painel-w", "560px"); localStorage.removeItem("hlaConsenso:painelW"); };
+  }
+  window.addEventListener("resize", () => { if (E.aberto) ajustarTopoPainel(); });
   function fecharPainel() {
+    document.body.classList.remove("painel-aberto");
+    document.querySelectorAll("table.gv tr.sel").forEach(r => r.classList.remove("sel"));
     E.aberto = null;
     const p = $("#painel");
     p.classList.remove("aberto"); p.setAttribute("aria-hidden", "true");
@@ -2671,6 +3087,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     if (fonte === "assign" && !lin.opcoes.assign) return toast("Assign não tem tipagem para liberar neste locus.");
     garantirAnalista(() => {
       decidir(lin, { fonte, obs: ($("#obs") || {}).value || "" });
+      if (fonte === "assign" && lin.assignMac) { toast(`${lin.id} · ${lin.locus}: Assign com ${lin.assignMac.genotipos} genótipos possíveis → pendente até obter o código NMDP na API MAC`); abrirPainel(lin.chave, true); return; }
       toast(`${lin.id} · ${lin.locus}: ${FONTES[fonte]}`);
       if (E.cfg.avancar) navegar(1, true); else abrirPainel(lin.chave, true);
     });
@@ -2704,36 +3121,45 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
         res.innerHTML = `<b>Falha na consulta:</b> ${h(err.message)}. ${/fetch|network|Failed/i.test(err.message) ? "O navegador pode ter sido bloqueado pelo servidor do NMDP (CORS) ou estar sem internet. " : ""}A GLString foi copiada para a área de transferência; se obtiver o código por outro meio, use a opção <b>Manual</b>.`;
       }
     });
+    const asc = p.querySelector("#assign-sem-codigo");
+    if (asc) asc.onclick = ev => { ev.preventDefault(); garantirAnalista(() => { decidir(lin, { fonte: "assign", semCodigo: true, obs: "Summary do Assign liberado sem código NMDP (decisão do analista)" }); abrirPainel(lin.chave, true); }); };
     const lim = p.querySelector("#limpar-dec");
     if (lim) lim.onclick = ev => { ev.preventDefault(); decidir(lin, null); abrirPainel(lin.chave, true); };
   }
 
   // ================================================================ API MAC (individual e em lote)
-  const imgtDe = lin => (lin.engine.imgt.match(/\d+\.\d+\.\d+/) || ["3.62.0"])[0];   // mesmo padrão do app anterior
+  /** De onde vem a ambiguidade enviada à API MAC: Assign escolhido (aba Ambiguities, IMGT do Assign)
+   *  ou NGSengine com "?" (TypingResult/GLString, IMGT do locus — mesmo padrão do app anterior). */
+  function fonteMac(lin) {
+    if (aguardaMac(lin)) return { origem: "assign", gl: lin.assignMac.gl, imgt: lin.assignMac.imgt || (lin.engine ? (lin.engine.imgt.match(/\d+\.\d+\.\d+/) || [""])[0] : "") || "3.62.0" };
+    return { origem: "engine", gl: lin.engine.glResultado, imgt: (lin.engine.imgt.match(/\d+\.\d+\.\d+/) || ["3.62.0"])[0] };
+  }
+  const imgtDe = lin => fonteMac(lin).imgt;
   async function consultarMac(lin, email, cache, silencioso) {
-    const imgt = imgtDe(lin);
-    const k = imgt + "|" + lin.engine.glResultado;
+    const f = fonteMac(lin);
+    const k = f.imgt + "|" + f.gl;
     let p = cache && cache.get(k);
-    if (!p) { p = HLA.codificarMac(lin.engine.glResultado, imgt, email); if (cache) cache.set(k, p); }
+    if (!p) { p = HLA.codificarMac(f.gl, f.imgt, email); if (cache) cache.set(k, p); }
     const txt = await p;
     const [a1, a2] = txt.split("+");
-    decidir(lin, { fonte: "mac", alelo1: (a1 || "").trim(), alelo2: (a2 || "").trim(), obs: `Código obtido na API MAC (IMGT ${imgt}): ${txt}` }, silencioso);
+    const nome = f.origem === "assign" ? "Assign" : "NGSengine";
+    decidir(lin, { fonte: "mac", origem: f.origem, alelo1: (a1 || "").trim(), alelo2: (a2 || "").trim(), obs: `Código obtido na API MAC a partir da ambiguidade do ${nome} (IMGT ${f.imgt}): ${txt}` }, silencioso);
     return txt;
   }
-  const pendentesMac = () => E.cons.linhas.filter(l => l.semMac && l.engine && l.engine.glResultado && pendente(l));
+  const pendentesMac = () => E.cons.linhas.filter(l => aguardaMac(l) || (l.semMac && l.engine && l.engine.glResultado && !E.decisoes[l.chave] && !l.sugestao.automatica));
   function macEmLote() { garantirAnalista(abrirMacLote); }
   function abrirMacLote() {
     const ls = pendentesMac();
     if (!ls.length) return toast("Nenhuma tipagem pendente com “?” no código NMDP.");
     const email0 = localStorage.getItem("hlaConsenso:macEmail") || EMAIL_MAC_PADRAO;
-    const unicas = new Set(ls.map(l => imgtDe(l) + "|" + l.engine.glResultado)).size;
+    const unicas = new Set(ls.map(l => { const f = fonteMac(l); return f.imgt + "|" + f.gl; })).size;
     modal(`<h2>Consultar a API MAC em lote</h2>
-      <p class="sec">${ls.length} tipagem(ns) com “?” no código NMDP${unicas < ls.length ? ` · ${unicas} GLString(s) distintas (as repetidas são consultadas uma vez só)` : ""}. Cada código obtido fica registrado como decisão <b>NGSengine + API MAC</b>, com o seu nome.</p>
+      <p class="sec">${ls.length} tipagem(ns) sem código NMDP (“?” no NGSengine ou Assign ambíguo escolhido)${unicas < ls.length ? ` · ${unicas} GLString(s) distintas (as repetidas são consultadas uma vez só)` : ""}. Cada código obtido fica registrado como decisão <b>NGSengine + API MAC</b>, com o seu nome.</p>
       <div class="manual" style="margin:8px 0"><input id="macl-email" title="e-mail enviado à API MAC" value="${h(email0)}" style="font-family:var(--sans)"></div>
       <div class="dos-barra" style="height:8px;margin:8px 0"><span id="macl-barra" style="display:block;height:100%;width:0;background:var(--accent, #2563eb);border-radius:4px;transition:width .2s"></span></div>
       <div class="sec" id="macl-status">Pronto para consultar.</div>
-      <div style="max-height:46vh;overflow:auto;margin-top:8px"><table class="tabela" style="width:100%"><thead><tr><th>Amostra</th><th>Locus</th><th>Resultado</th></tr></thead>
-        <tbody>${ls.map((l, i) => `<tr><td><b>${h(l.id)}</b></td><td>${h(l.locus)}</td><td class="mono" id="macl-r${i}">aguardando</td></tr>`).join("")}</tbody></table></div>
+      <div style="max-height:46vh;overflow:auto;margin-top:8px"><table class="tabela" style="width:100%"><thead><tr><th>Amostra</th><th>Locus</th><th>Ambiguidade de</th><th>Resultado</th></tr></thead>
+        <tbody>${ls.map((l, i) => `<tr><td><b>${h(l.id)}</b></td><td>${h(l.locus)}</td><td>${fonteMac(l).origem === "assign" ? "Assign" : "NGSengine"}</td><td class="mono" id="macl-r${i}">aguardando</td></tr>`).join("")}</tbody></table></div>
       <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap">
         <button class="btn" id="macl-copiar" hidden>Copiar GLStrings que falharam</button>
         <button class="btn" id="macl-fechar">Fechar</button>
@@ -2743,7 +3169,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       const ir = m.querySelector("#macl-ir"), fechar = m.querySelector("#macl-fechar"), st = m.querySelector("#macl-status"), barra = m.querySelector("#macl-barra");
       fechar.onclick = () => { if (rodando) { parar = true; fechar.textContent = "Parando…"; } else { fecharModal(); render(); } };
       m.querySelector("#macl-copiar").onclick = async () => {
-        const tsv = ["amostra\tlocus\timgt\tglstring", ...falhas.map(l => [l.id, l.locus, imgtDe(l), l.engine.glResultado].join("\t"))].join("\n");
+        const tsv = ["amostra\tlocus\torigem\timgt\tglstring", ...falhas.map(l => { const f = fonteMac(l); return [l.id, l.locus, f.origem, f.imgt, f.gl].join("\t"); })].join("\n");
         try { await navigator.clipboard.writeText(tsv); toast("GLStrings copiadas (tabela com amostra, locus, IMGT e GLString)."); } catch (e) { baixar(tsv, `${lote()}_glstrings_sem_mac.tsv`, "text/tab-separated-values"); }
       };
       ir.onclick = async () => {
@@ -2784,32 +3210,96 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     const qcR = l.qcNivel === "erro" && l.comp.status === "identico" && !rej;
     return [l.locus, l.comp.status, rej ? "rej" : "ok", qcR ? "qc" : ""].join("|");
   }
+  // locos rejeitados (não aprovados) no NGSengine que têm tipagem: revisados numa seção própria
+  const ehRej = l => !!(l.engine && l.engine.status !== "Approved" && (l.engine.glConclusiva || l.engine.glResultado || l.engine.nmdp1));
+  function estadoRej(l) {
+    const d = E.decisoes[l.chave];
+    if (aguardaMac(l)) return { cls: "pend", txt: "Assign · aguardando código NMDP (API MAC)" };
+    if (d && d.fonte === "mac") return { cls: "ok", txt: `API MAC (${d.origem === "assign" ? "Assign" : "NGSengine"}): ${d.alelo1} + ${d.alelo2}` };
+    if (d && d.fonte === "assign") return { cls: "assign", txt: `Assign: ${(l.opcoes.assign || []).filter(Boolean).join(" + ")}${d.semCodigo ? " (sem código NMDP)" : ""}` };
+    if (d && d.fonte === "manual") return { cls: "manual", txt: `Manual: ${d.alelo1} + ${d.alelo2}` };
+    if (d && d.fonte === "engine") return { cls: "ok", txt: "NGSengine (liberado pelo analista)" };
+    const ef = efetiva(l);
+    if (ef && (ef.fonte === "nt" || ef.fonte === "nao_liberar")) return { cls: "nao", txt: ef.automatica ? "NT (automático)" : "NT (analista)" };
+    return { cls: "pend", txt: "pendente" };
+  }
+  function linhaRev(l, extra) {
+    return `<div class="linha-rev" data-chave="${h(l.chave)}"><b>${h(l.id)}</b>
+      <div>${extra || ""}<div class="lbl">NGSengine</div><div class="gl" title="${h(l.engine ? l.engine.glConclusiva : "")}">${h(l.engine ? l.engine.glConclusiva || l.engine.glResultado || "—" : "—")}</div>
+      ${modoEngine() ? "" : `<div class="lbl">Assign${l.assignMac ? ` · ${l.assignMac.genotipos} genótipos (precisa de código NMDP)` : ""}</div><div class="gl" title="${h(l.assign ? l.assign.gl : "")}">${h(l.assign ? l.assign.gl || "—" : "—")}</div>`}</div></div>`;
+  }
   function renderRevisao() {
-    const pend = E.cons.linhas.filter(pendente);
-    if (!pend.length) {
-      const nd = Object.keys(E.decisoes).length;
-      return `<div class="vazio-ok"><div class="grande">✓</div><h2>Nenhuma pendência</h2><p class="sec">${nd} tipagem(ns) decidida(s) pelo analista. Confira a aba <b>Exportar</b> para gerar os arquivos.</p>
-        <button class="btn primario" data-ir="exportar">Ir para Exportar →</button></div>`;
-    }
-    const grupos = new Map();
-    for (const l of pend) { const g = grupoDe(l); if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(l); }
-    const ordenados = [...grupos.entries()].sort((a, b) => b[1].length - a[1].length);
+    const pend = E.cons.linhas.filter(l => pendente(l) && !ehRej(l));
+    const rejs = E.cons.linhas.filter(ehRej);
     const nMac = pendentesMac().length;
-    return `${nMac ? `<div class="aviso-mac"><span><b>${nMac}</b> tipagem(ns) com “?” no código NMDP aguardando a API MAC.</span><button class="btn primario pequeno" data-mac-lote>Consultar todas na API MAC</button></div>` : ""}
-      <p class="sec" style="margin-top:0">As pendências estão agrupadas por locus e tipo de situação. Dá para decidir um grupo inteiro de uma vez (cada tipagem fica registrada com o seu nome) ou abrir uma por uma.</p>
+    const topo = nMac ? `<div class="aviso-mac"><span><b>${nMac}</b> tipagem(ns) sem código NMDP (“?” no NGSengine ou Assign ambíguo escolhido) aguardando a API MAC.</span><button class="btn primario pequeno" data-mac-lote>Consultar todas na API MAC</button></div>` : "";
+    let corpo;
+    if (!pend.length) {
+      const nd = Object.keys(E.decisoes).length, pr = rejs.filter(pendente).length;
+      corpo = `<div class="vazio-ok" style="${rejs.length ? "padding:18px 0 8px" : ""}"><div class="grande">✓</div><h2>${pr ? "Nenhuma outra pendência" : "Nenhuma pendência"}</h2><p class="sec">${nd} tipagem(ns) decidida(s) pelo analista.${pr ? ` Faltam ${pr} locos rejeitados no NGSengine (abaixo).` : " Confira a aba <b>Exportar</b> para gerar os arquivos."}</p>
+        ${pr ? "" : `<button class="btn primario" data-ir="exportar">Ir para Exportar →</button>`}</div>`;
+    } else {
+      const grupos = new Map();
+      for (const l of pend) { const g = grupoDe(l); if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(l); }
+      const ordenados = [...grupos.entries()].sort((a, b) => b[1].length - a[1].length);
+      corpo = `<p class="sec" style="margin-top:0">As pendências estão agrupadas por locus e tipo de situação. Dá para decidir um grupo inteiro de uma vez (cada tipagem fica registrada com o seu nome) ou abrir uma por uma.</p>
       <div class="grupos">${ordenados.map(([g, ls]) => {
-        const [locus, st, rej, qc] = g.split("|");
+        const [locus, st, , qc] = g.split("|");
         const temE = ls.every(l => l.opcoes.engine), temA = ls.every(l => l.opcoes.assign);
-        const desc = [HLA.STATUS[st].rotulo, rej === "rej" ? "não aprovado no NGSengine" : "", qc ? "com alerta vermelho de QC" : ""].filter(Boolean).join(" · ");
+        const desc = [HLA.STATUS[st].rotulo, qc ? "com alerta vermelho de QC" : ""].filter(Boolean).join(" · ");
         return `<section class="grupo"><header><span class="badge st-${st}">${ICONE[st]} ${ls.length}</span>
           <div class="tit"><b>${h(locus)} · ${h(desc)}</b><span>${h(ls[0].sugestao.motivo)}</span></div>
           <button class="btn pequeno" data-lote="engine" data-grupo="${h(g)}" ${temE ? "" : "disabled"}>Liberar NGSengine (${ls.length})</button>
           ${modoEngine() ? "" : `<button class="btn pequeno" data-lote="assign" data-grupo="${h(g)}" ${temA ? "" : "disabled"}>Liberar Assign (${ls.length})</button>`}
           <button class="btn pequeno" data-lote="nt" data-grupo="${h(g)}">NT (${ls.length})</button></header>
-          <div class="linhas">${ls.map(l => `<div class="linha-rev" data-chave="${h(l.chave)}"><b>${h(l.id)}</b>
-            <div><div class="lbl">NGSengine</div><div class="gl" title="${h(l.engine ? l.engine.glConclusiva : "")}">${h(l.engine ? l.engine.glConclusiva || "—" : "—")}</div>
-            <div class="lbl">Assign</div><div class="gl" title="${h(l.assign ? l.assign.gl : "")}">${h(l.assign ? l.assign.gl || "—" : "—")}</div></div></div>`).join("")}</div></section>`;
+          <div class="linhas">${ls.map(l => linhaRev(l)).join("")}</div></section>`;
       }).join("")}</div>`;
+    }
+    return topo + corpo + renderRejeitados(rejs);
+  }
+  function renderRejeitados(rejs) {
+    if (!rejs.length) return "";
+    const grupos = new Map();
+    for (const l of rejs) { const g = l.locus + "|" + l.comp.status; if (!grupos.has(g)) grupos.set(g, []); grupos.get(g).push(l); }
+    const ord = [...grupos.entries()].sort((a, b) => b[1].length - a[1].length);
+    return `<h2 style="margin:26px 0 4px;font-size:17px">⛔ Rejeitados no NGSengine <span class="muted" style="font-weight:400;font-size:14px">· ${rejs.length} locos</span></h2>
+      <p class="sec" style="margin-top:0">Saem como NT, a menos que você libere outra tipagem. Agrupados por locus e pela comparação com o Assign. Ao liberar o Assign, as tipagens com mais de um genótipo vão para a lista da API MAC para obter o código NMDP.</p>
+      <div class="grupos">${ord.map(([g, ls]) => {
+        const [locus, st] = g.split("|");
+        const comA = ls.filter(l => l.opcoes.assign), amb = comA.filter(l => l.assignMac).length;
+        const nt = ls.filter(l => estadoRej(l).cls === "nao").length;
+        return `<section class="grupo"><header><span class="badge st-${st}">${ICONE[st]} ${ls.length}</span>
+          <div class="tit"><b>${h(locus)} · rejeitado no NGSengine · ${h(HLA.STATUS[st].rotulo)}</b><span>${nt} como NT${comA.length ? ` · ${comA.length} com tipagem do Assign${amb ? ` (${amb} precisam de código NMDP)` : ""}` : ""}</span></div>
+          ${modoEngine() ? "" : `<button class="btn pequeno" data-rej-lote="assign" data-grupo="${h(g)}" ${comA.length ? "" : "disabled"}>Liberar Assign (${comA.length})</button>`}
+          <button class="btn pequeno" data-rej-lote="nt" data-grupo="${h(g)}">Voltar para NT (${ls.length})</button></header>
+          <div class="linhas">${ls.map(l => { const e = estadoRej(l); return linhaRev(l, `<div class="lbl">Liberação</div><div><span class="dec ${e.cls}" style="position:static;display:inline-block;margin-right:6px">${e.cls === "pend" ? "!" : e.cls === "nao" ? "NT" : e.cls === "assign" ? "A" : e.cls === "manual" ? "M" : "✓"}</span>${h(e.txt)}</div>`); }).join("")}</div></section>`;
+      }).join("")}</div>`;
+  }
+  function decidirLoteRej(acao, g) {
+    const todos = E.cons.linhas.filter(l => ehRej(l) && l.locus + "|" + l.comp.status === g);
+    const ls = acao === "assign" ? todos.filter(l => l.opcoes.assign) : todos;
+    if (!ls.length) return;
+    const amb = acao === "assign" ? ls.filter(l => l.assignMac).length : 0;
+    const [locus, st] = g.split("|");
+    modal(`<h2>${acao === "assign" ? `Liberar o Assign em ${ls.length} locos rejeitados?` : `Voltar ${ls.length} locos para NT?`}</h2>
+      <p>${h(locus)} · rejeitado no NGSengine · ${h(HLA.STATUS[st].rotulo)}</p>
+      <p class="sec">Amostras: ${ls.map(l => h(l.id)).join(", ")}</p>
+      ${amb ? `<p>${amb} delas têm mais de um genótipo no Assign e ficam pendentes até obter o código NMDP.</p><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="mac-ja" checked> Consultar a API MAC para essas em seguida</label>` : ""}
+      ${acao === "assign" ? `<textarea class="obs" id="obs-lote" placeholder="Observação aplicada a todas (opcional)"></textarea>` : `<p class="sec">As decisões do analista nesses locos (Assign, API MAC, manual) serão desfeitas.</p>`}
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" id="cancelar">Cancelar</button><button class="btn primario" id="confirmar">Confirmar</button></div>`, m => {
+      m.querySelector("#cancelar").onclick = fecharModal;
+      m.querySelector("#confirmar").onclick = () => garantirAnalista(() => {
+        const macJa = !!(m.querySelector("#mac-ja") && m.querySelector("#mac-ja").checked);
+        const obs = m.querySelector("#obs-lote") ? m.querySelector("#obs-lote").value : "";
+        for (const l of ls) {
+          if (acao === "assign") decidir(l, { fonte: "assign", obs: obs || "Rejeitado no NGSengine: liberado o Assign (decisão em lote)" }, true);
+          else decidir(l, l.sugestao.automatica && l.sugestao.fonte === "nt" ? null : { fonte: "nt", obs: "Rejeitado no NGSengine: NT (decisão em lote)" }, true);
+        }
+        fecharModal(); render();
+        toast(acao === "assign" ? `${ls.length} loco(s): Assign${amb ? ` · ${amb} aguardando a API MAC` : ""}` : `${ls.length} loco(s): NT`);
+        if (macJa && amb) macEmLote();
+      });
+    });
   }
   function decidirLote(fonte, g) {
     const ls = E.cons.linhas.filter(l => pendente(l) && grupoDe(l) === g);
@@ -2824,7 +3314,8 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       m.querySelector("#confirmar").onclick = () => garantirAnalista(() => {
         const obs = m.querySelector("#obs-lote") ? m.querySelector("#obs-lote").value : "";
         for (const l of ls) decidir(l, { fonte, obs: obs || `Decisão em lote (${HLA.STATUS[st].rotulo})` }, true);
-        fecharModal(); render(); toast(`${ls.length} tipagem(ns): ${FONTES[fonte]}`);
+        const nMac = ls.filter(aguardaMac).length;
+        fecharModal(); render(); toast(`${ls.length} tipagem(ns): ${FONTES[fonte]}${nMac ? ` · ${nMac} com Assign ambíguo ficaram aguardando a API MAC` : ""}`);
       });
     });
   }
@@ -2871,14 +3362,15 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     return `<div class="cartao" style="margin-bottom:14px"><h3>DRB3, DRB4 e DRB5: quantos alelos liberar</h3>
       <div class="sub">O NGSengine duplica automaticamente os genes hemizigotos (ex.: <span class="mono">DRB3*02:02:01+DRB3*02:02:01</span>). Duas evidências independentes sugerem quantos alelos liberar:
         <b>DRB1</b> — DR52 (DRB1*03, 11, 12, 13, 14) → DRB3; DR53 (DRB1*04, 07, 09) → DRB4; DR51 (DRB1*15, 16) → DRB5; DRB1*01, 08 e 10 sem esses genes;
-        <b>dosagem gênica</b> — na captura híbrida os reads mapeados ao gene (TotalReads) são proporcionais ao número de cópias: reads do gene ÷ reads do gene de referência da classe no mesmo barcode (classe II: <b>${h(E.cons.dosagemRef.II.ref ? E.cons.dosagemRef.II.ref.replace("HLA-", "") : "—")}</b>), calibrado pelos heterozigotos da placa (= 2 cópias; DRB3/4/5 calibrados juntos). A referência pode ser trocada na aba Qualidade. A barra mostra 0–3 cópias, com marcas em 1 e 2 e a zona cinza sombreada.
+        ${E.cons.dosagemRef ? `<b>dosagem gênica</b> — na captura híbrida os reads mapeados ao gene (TotalReads) são proporcionais ao número de cópias: reads do gene ÷ reads do gene de referência da classe no mesmo barcode (classe II: <b>${h(E.cons.dosagemRef.II.ref ? E.cons.dosagemRef.II.ref.replace("HLA-", "") : "—")}</b>), calibrado pelos heterozigotos da placa (= 2 cópias; DRB3/4/5 calibrados juntos). A referência pode ser trocada na aba Qualidade. A barra mostra 0–3 cópias, com marcas em 1 e 2 e a zona cinza sombreada.` : `<b>estimativa de cópias desligada</b> nesta corrida (protocolo de PCR/amplicon): a sugestão vem só do DRB1, e a duplicação continua sendo removida. Para ligar, use a aba Qualidade.`}
         A borda tracejada indica uma sugestão ainda não confirmada.</div>
       <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px">
         <span class="chip">${hz.length} amostras</span><span class="chip">${nAjuste} duplicação(ões) removida(s)</span>
         <span class="chip ${nDivDos ? "alerta" : ""}">DRB1 × dosagem: ${nConcDos} concordam${nDivDos ? ` · ${nDivDos} divergem` : ""}</span>
         <span class="chip ${nConf ? "alerta" : ""}">${nConf} conflito(s) com o DRB1${nPend ? ` · ${nPend} sem confirmar` : ""}</span>
         <button class="btn pequeno" id="hemi-aceitar" style="margin-left:auto">Confirmar todas as sugestões</button></div></div>
-      <div class="placa-wrap"><table class="tabela-qc hz"><thead><tr><th>Amostra</th><th>DRB1</th><th>DRB3 (DR52)</th><th>DRB4 (DR53)</th><th>DRB5 (DR51)</th></tr></thead><tbody>${linhas}</tbody></table></div>`;
+      <div class="placa-wrap"><table class="tabela-qc hz"><thead><tr><th>Amostra</th><th>DRB1</th><th>DRB3 (DR52)</th><th>DRB4 (DR53)</th><th>DRB5 (DR51)</th></tr></thead><tbody>${linhas}</tbody></table></div>
+      <div class="gv-rodape"><button class="btn" data-ir="genes">← 1 · Por gene</button><button class="btn primario" data-ir="ld">Próxima etapa: 3 · Ligação →</button></div>`;
   }
 
   // ================================================================ desequilíbrio de ligação
@@ -2888,11 +3380,34 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     const [rot, cls] = ROT_LD[x.status] || ["?", "vazio"];
     return `<span class="ld-chip ld-${cls}">${h(rot)}</span>`;
   }
-  function celulaLD(x) {
+  // conferência do LD (etapa 3): o analista confirma cada combinação; se a tipagem mudar depois, pede de novo
+  const assinaturaLD = x => (x.haplotipos || []).join(" + ");
+  function confLD(chaveAmostra, par, x) {
+    const c = E.ldConf[chaveAmostra + "|" + par];
+    if (!c) return null;
+    return c.assinatura === assinaturaLD(x) ? c : { ...c, desatualizada: true };
+  }
+  function pendenciasLD() {
+    const out = [];
+    for (const a of amostrasOrdenadas()) for (const [par, lc] of [["DRB1~DQB1", "HLA-DRB1"], ["B~C", "HLA-B"]]) {
+      const x = ((a.linhas[lc] || a.linhas[par === "B~C" ? "HLA-C" : "HLA-DQB1"]) || {}).ld;
+      if (!x || x.status === "sem_dados") continue;
+      const c = confLD(a.chave, par, x);
+      if (!c || c.desatualizada) out.push({ chave: a.chave, id: a.id, par, x });
+    }
+    return out;
+  }
+  function botaoConfLD(chaveAmostra, par, x) {
+    if (!x || x.status === "sem_dados") return "";
+    const c = confLD(chaveAmostra, par, x);
+    if (c && !c.desatualizada) return `<div class="ld-conf ok">✓ conferido por ${h(c.usuario)} <a href="#" data-ld-desfazer="${h(chaveAmostra + "|" + par)}">desfazer</a></div>`;
+    return `<div class="ld-conf">${c ? `<span class="hz-alerta">a tipagem mudou depois da conferência</span> ` : ""}<button class="btn pequeno" data-ld-conf="${h(chaveAmostra + "|" + par)}">Confirmar</button></div>`;
+  }
+  function celulaLD(x, chaveAmostra, par) {
     if (!x || x.status === "sem_dados") return `<td>${chipLD(x)}<div class="muted" style="font-size:11.5px">genótipo incompleto, NT ou rejeitado</div></td>`;
     const hs = (x.haplotipos || []).map((hp, i) => `<div class="mono ld-hap">${h(hp.replace(/HLA-/g, ""))} ${x.contagens[i] < 0.5 ? `<span class="hz-diverge">não observado</span>` : `<span class="muted">≈${x.contagens[i]} obs.${x.dl && x.dl[i] !== null ? ` · D′ ${x.dl[i]}` : ""}</span>`}</div>`).join("");
     const alt = x.alternativas && x.alternativas.length ? `<div class="muted" style="font-size:11px">fase alternativa: ${x.alternativas.map(a => `${h(a.h.map(q => q.replace(/HLA-/g, "")).join(" + "))} (${(100 * a.prob).toFixed(0)}%)`).join("; ")}</div>` : "";
-    return `<td>${chipLD(x)}${x.confianca !== null && x.confianca < 0.99 ? ` <span class="muted" style="font-size:11.5px">fase ${(100 * x.confianca).toFixed(0)}%</span>` : ""}${hs}${x.ausentes && x.ausentes.length ? `<div class="hz-alerta">sem registro: ${h(x.ausentes.join(", "))}</div>` : ""}${alt}</td>`;
+    return `<td>${chipLD(x)}${x.confianca !== null && x.confianca < 0.99 ? ` <span class="muted" style="font-size:11.5px">fase ${(100 * x.confianca).toFixed(0)}%</span>` : ""}${hs}${x.ausentes && x.ausentes.length ? `<div class="hz-alerta">sem registro: ${h(x.ausentes.join(", "))}</div>` : ""}${alt}${chaveAmostra ? botaoConfLD(chaveAmostra, par, x) : ""}</td>`;
   }
   function renderLD() {
     const R = E.refLD;
@@ -2929,14 +3444,16 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     const jaIncluida = (R.placas || []).some(p => p.placa === placaAtual || p.placa.startsWith(E.cons.projeto));
     return topo + (jaIncluida ? `<div class="aviso-imgt" style="margin-top:14px">Esta placa já faz parte da referência: os haplótipos dela entram na própria contagem (um haplótipo raro desta placa aparecerá com pelo menos 1 observação).</div>` : "") + `<div class="cartao" style="margin-top:14px"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><h3 style="margin:0">Esta corrida</h3>
         <span class="ld-chip ld-erro">${cont.nunca} nunca observado(s)</span><span class="ld-chip ld-aviso">${cont.raro + cont.alelo_ausente} incomum(ns)</span><span class="ld-chip ld-ok">${cont.esperado} esperado(s)</span>
+        ${(() => { const p = pendenciasLD(); const nEsp = p.filter(y => y.x.status === "esperado").length; return `<span class="ld-chip ${p.length ? "ld-aviso" : "ld-ok"}">${p.length ? p.length + " a conferir" : "tudo conferido"}</span>${nEsp ? `<button class="btn pequeno" id="ld-conf-esperados">Confirmar os ${nEsp} esperados</button>` : ""}`; })()}
         <label style="margin-left:auto;font-size:13px"><input type="checkbox" id="ld-so" ${E.ldSoIncomuns ? "checked" : ""}> Só incomuns</label></div>
       <div class="sub">Fase mais provável dos dois haplótipos de cada amostra (EM sobre a referência), com o número aproximado de vezes em que cada haplótipo foi observado no legado. Usa a tipagem que seria liberada (NGSengine aprovado; senão Assign). Clique numa linha para abrir a tipagem.</div>
       <table class="tabela-qc"><thead><tr><th>Amostra</th><th>DRB1 · DQB1</th><th>DRB1~DQB1</th><th>B · C</th><th>B~C</th></tr></thead><tbody>
       ${vis.map(({ a, dq, bc }) => {
         const tip = lc => { const l = a.linhas[lc]; if (!l) return "—"; const op = l.engine && l.engine.status === "Approved" && l.opcoes.engine ? l.opcoes.engine : l.opcoes.assign; return op ? op.filter(Boolean).map(x => x.replace(/^[A-Z0-9]+\*/, "")).join("/") : "—"; };
         const ch = (a.linhas["HLA-DRB1"] || a.linhas["HLA-B"] || {}).chave || "";
-        return `<tr data-chave="${h(ch)}"><td class="mono"><b>${h(a.id)}</b></td><td class="mono" style="font-size:11.5px">${h(tip("HLA-DRB1"))}<br>${h(tip("HLA-DQB1"))}</td>${celulaLD(dq)}<td class="mono" style="font-size:11.5px">${h(tip("HLA-B"))}<br>${h(tip("HLA-C"))}</td>${celulaLD(bc)}</tr>`;
-      }).join("")}</tbody></table></div>`;
+        return `<tr data-chave="${h(ch)}"><td class="mono"><b>${h(a.id)}</b></td><td class="mono" style="font-size:11.5px">${h(tip("HLA-DRB1"))}<br>${h(tip("HLA-DQB1"))}</td>${celulaLD(dq, a.chave, "DRB1~DQB1")}<td class="mono" style="font-size:11.5px">${h(tip("HLA-B"))}<br>${h(tip("HLA-C"))}</td>${celulaLD(bc, a.chave, "B~C")}</tr>`;
+      }).join("")}</tbody></table></div>
+      <div class="gv-rodape"><button class="btn" data-ir="hemi">← 2 · DRB3/4/5</button><button class="btn ${pendenciasLD().length ? "" : "primario"}" data-ir="exportar">Próxima etapa: 4 · Exportar →</button></div>`;
   }
   function ligarLD(app) {
     const b = (id, fn) => { const x = app.querySelector(id); if (x) x.onclick = fn; };
@@ -2947,6 +3464,11 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       m.querySelector("#sim").onclick = () => { E.refLD = null; E.fonteLD = null; try { localStorage.removeItem(CHAVE_REF_LD); } catch (e) {} fecharModal(); recalcular(); render(); toast("Referência importada removida. Recarregue a página para usar a do repositório (referencia_ld.json), se houver."); };
     }));
     const so = app.querySelector("#ld-so"); if (so) so.onchange = () => { E.ldSoIncomuns = so.checked; render(); };
+    const marcar = (k, x) => { E.ldConf[k] = { assinatura: assinaturaLD(x), status: x.status, usuario: E.analista || "analista", quando: new Date().toISOString() }; };
+    const xDe = k => { const [ch, par] = [k.slice(0, k.lastIndexOf("|")), k.slice(k.lastIndexOf("|") + 1)]; const p = pendenciasLD().find(y => y.chave === ch && y.par === par); return p && p.x; };
+    app.querySelectorAll("[data-ld-conf]").forEach(bt => bt.onclick = ev => { ev.stopPropagation(); garantirAnalista(() => { const x = xDe(bt.dataset.ldConf); if (x) marcar(bt.dataset.ldConf, x); salvar(); render(); }); });
+    app.querySelectorAll("[data-ld-desfazer]").forEach(a => a.onclick = ev => { ev.preventDefault(); ev.stopPropagation(); delete E.ldConf[a.dataset.ldDesfazer]; salvar(); render(); });
+    b("#ld-conf-esperados", () => garantirAnalista(() => { for (const y of pendenciasLD()) if (y.x.status === "esperado") marcar(y.chave + "|" + y.par, y.x); salvar(); render(); toast("Haplótipos esperados confirmados."); }));
     const usar = ref => {
       E.refLD = ref; E.fonteLD = "importada neste navegador";
       try { localStorage.setItem(CHAVE_REF_LD, JSON.stringify(ref)); } catch (e) { toast("Não foi possível salvar a referência neste navegador; exporte o .json."); }
@@ -2979,14 +3501,13 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       <div class="cartao"><h3>Sinal heterozigoto vs ruído</h3><div class="sub">Quanto maior, mais separado o 2º alelo do ruído · só locos heterozigotos</div><div id="g-sn"></div></div>
       <div class="cartao"><h3>Reads por amostra</h3><div class="sub">Total de reads no NGSengine</div><div id="g-reads"></div></div>
       <div class="cartao largo"><h3>Detector de número de cópias</h3><div class="sub">Razão = reads mapeados do gene ÷ reads do gene de referência da mesma classe, no mesmo barcode; 2 cópias = mediana dos heterozigotos do gene · faixa sombreada = zona cinza · homozigoto perto de 1 = possível drop-out ou hemizigose; perto de 2 = homozigose confirmada · cinza = gene não tipado (ruído de mapeamento)</div>
-        ${seletorReferencia()}<div id="g-dos"></div></div>
+        ${seletorReferencia()}${E.cons.dosagemRef ? `<div id="g-dos"></div>` : ""}</div>
       <div class="cartao largo"><h3>Limites de qualidade</h3><div class="sub">Valores iniciais sugeridos (o dashboard antigo alertava profundidade &lt; 50x). Ajuste ao POP do laboratório: os alertas e as sugestões são recalculados na hora e ficam salvos.</div>
         <div class="limites">${campos.map(([k, r]) => `<label>${h(r)}<input type="number" step="any" data-lim="${k}" value="${L[k]}"></label>`).join("")}</div>
         <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:12px;font-size:13px">
           <label title="Desligado (recomendado): qualquer diferença entre as listas de genótipos aparece em amarelo"><input type="checkbox" id="cfg-nulos" ${E.cfg.ignorarNulos ? "checked" : ""}> Ignorar alternativas com alelo nulo (N) na comparação</label>
           <label><input type="checkbox" id="cfg-qc" ${E.cfg.revisarAlertaVermelho ? "checked" : ""}> Exigir revisão de concordantes com alerta vermelho</label>
           <label><input type="checkbox" id="cfg-avancar" ${E.cfg.avancar ? "checked" : ""}> Ir para a próxima pendência após decidir</label>
-          <label><input type="checkbox" id="cfg-ldv" ${E.cfg.ldNuncaVermelho !== false ? "checked" : ""}> LD nunca observado = alerta vermelho (revisão)</label>
           <button class="btn pequeno" id="lim-padrao">Restaurar padrões</button>
         </div></div>
       <div class="cartao largo"><h3>Locos com alerta (${alertas.length})</h3><div class="sub">Clique para abrir a comparação</div>
@@ -2998,6 +3519,8 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
 
   function seletorReferencia() {
     const R = E.cons.dosagemRef;
+    const chave = `<label style="font-size:13px;display:block;margin:6px 0"><input type="checkbox" id="cfg-dosagem" ${E.cfg.dosagem !== false ? "checked" : ""}> Estimar o número de cópias (só para captura híbrida; desligue em corridas de PCR/amplicon)</label>`;
+    if (!R) return chave + `<div class="aviso-imgt">Estimativa de cópias desligada nesta corrida. A duplicação de DRB3/4/5 continua sendo removida pelo DRB1.</div>`;
     const bloco = cl => {
       const i = R[cl];
       if (!i || !i.candidatos.length) return "";
@@ -3121,7 +3644,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       $("#g-sn").appendChild(s);
     }
     // 5) dosagem gênica
-    {
+    if (E.cons.dosagemRef) {
       const W = 1280, H = 300, m = { l: 44, r: 12, t: 30, b: 30 };
       const pts = E.cons.linhas.filter(l => l.dosagem && l.dosagem.copias !== null && l.engine);
       const max = Math.max(3, ...pts.map(p => p.dosagem.copias)) * 1.02;
@@ -3187,6 +3710,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
           ${passo(!c.pend.length, c.pend.length ? `<b>${c.pend.length}</b> tipagem(ns) ainda sem decisão — ficam <b>em branco</b> no resultado final. <a href="#" data-ir="revisao">Revisar</a>` : "Todas as tipagens têm decisão.")}
           ${passo(!confl.length, confl.length ? `<b>${confl.length}</b> conflito(s) de DRB3/4/5 × DRB1 sem confirmação (${h(confl.slice(0, 6).join(", "))}${confl.length > 6 ? "…" : ""}). <a href="#" data-ir="hemi">Resolver</a>` : `DRB3/4/5 conferidos com o DRB1 · ${ajustes} locus(i) liberado(s) com 1 alelo (duplicação removida).`, "aviso")}
           ${passo(true, `${c.nts.length} genótipo(s) rejeitado(s)/não liberado(s) sairão como <b>NT</b>.`)}
+          ${E.refLD ? (() => { const p = pendenciasLD(), inc = p.filter(y => y.x.status !== "esperado"); return passo(!p.length, p.length ? `Ligação: <b>${p.length}</b> combinação(ões) DRB1~DQB1 / B~C sem conferência${inc.length ? `, ${inc.length} incomum(ns) ou nunca observada(s)` : ""}. <a href="#" data-ir="ld">Conferir</a>` : "Ligação: todas as combinações DRB1~DQB1 e B~C conferidas.", "aviso"); })() : passo(true, "Ligação: sem referência de LD carregada.")}
           ${passo(!libQC.length, libQC.length ? `<b>${libQC.length}</b> tipagem(ns) liberada(s) com alerta vermelho de QC (${libQC.slice(0, 8).map(l => h(l.id + " " + l.locus.replace("HLA-", ""))).join(", ")}${libQC.length > 8 ? "…" : ""}).` : "Nenhuma tipagem liberada com alerta vermelho.", "aviso")}
           ${modoEngine() ? passo(true, "Modo só NGSengine: sem comparação com o Assign.") : `${passo(!iv.difere, iv.difere ? `Versões IMGT/HLA diferentes: NGSengine ${h(iv.ve.join(", "))} × Assign ${h(iv.va.join(", "))}.` : "Mesma versão IMGT/HLA nos dois softwares.", "aviso")}
           ${passo(!semAssign.length, semAssign.length ? `Amostra(s) sem resultado no Assign: ${semAssign.map(a => h(a.id)).join(", ")}.` : "Todas as amostras do NGSengine têm resultado no Assign.", "aviso")}`}
@@ -3212,7 +3736,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px"><button class="btn pequeno" id="exp-gabarito">Gerar gabarito de validação (.json)</button><a class="btn pequeno" href="validacao.html" target="_blank">Abrir a página de validação ↗</a></div>
         <h3 style="margin-top:18px">Sessão</h3><div class="sub">As decisões são salvas automaticamente neste navegador. Para continuar em outro computador, exporte a sessão.</div>
         <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pequeno" id="exp-sessao">Exportar sessão (.json)</button><button class="btn pequeno" id="imp-sessao">Importar sessão</button><input type="file" id="arq-sessao" accept=".json" hidden>
-          <button class="btn pequeno" id="limpar-sessao">Apagar decisões desta corrida</button></div>
+          <button class="btn pequeno" id="limpar-sessao">Recomeçar esta corrida do zero</button></div>
       </div></div>`;
   }
   function excluirLista() { return E.cfg.excluir.split(",").map(s => s.trim()).filter(Boolean); }
@@ -3302,6 +3826,8 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     const busca = app.querySelector("#busca");
     if (busca) busca.oninput = () => { E.busca = busca.value; const pos = busca.selectionStart; render(); const nb = $("#busca"); nb.focus(); nb.setSelectionRange(pos, pos); };
     app.querySelectorAll("[data-mac-lote]").forEach(b => b.onclick = macEmLote);
+    if (E.aba === "genes") { ligarGenes(app); ajustarCabecalhoGenes(); }
+    app.querySelectorAll("[data-rej-lote]").forEach(b => b.onclick = () => decidirLoteRej(b.dataset.rejLote, b.dataset.grupo));
     app.querySelectorAll("[data-lote]").forEach(b => b.onclick = () => decidirLote(b.dataset.lote, b.dataset.grupo));
     app.querySelectorAll("[data-lim]").forEach(i => i.onchange = () => {
       const v = parseFloat(i.value); if (!Number.isFinite(v)) return;
@@ -3331,9 +3857,9 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     bind("#exp-gabarito", gerarGabarito);
     bind("#exp-sessao", () => baixar(JSON.stringify(sessao(), null, 2), `${lote()}_sessao_decisoes.json`, "application/json"));
     bind("#imp-sessao", () => app.querySelector("#arq-sessao").click());
-    bind("#limpar-sessao", () => modal(`<h2>Apagar as decisões desta corrida?</h2><p class="sec">As ${Object.keys(E.decisoes).length} decisões do analista serão removidas deste navegador. As sugestões automáticas continuam.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="nao">Cancelar</button><button class="btn primario" id="sim">Apagar</button></div>`, m => {
+    bind("#limpar-sessao", () => modal(`<h2>Recomeçar esta corrida do zero?</h2><p class="sec">Serão apagadas deste navegador as ${Object.keys(E.decisoes).length} decisões do analista, as escolhas de DRB3/4/5 e os ajustes de configuração desta corrida. Ficam só as sugestões automáticas, como na primeira abertura. Se quiser guardar o que foi feito, exporte a sessão antes.</p><div style="display:flex;gap:8px;justify-content:flex-end"><button class="btn" id="nao">Cancelar</button><button class="btn primario" id="sim">Recomeçar do zero</button></div>`, m => {
       m.querySelector("#nao").onclick = fecharModal;
-      m.querySelector("#sim").onclick = () => { E.decisoes = {}; E.hemi = {}; salvar(); fecharModal(); render(); toast("Decisões apagadas."); };
+      m.querySelector("#sim").onclick = () => { fecharModal(); recomecar(); };
     }));
     const as = app.querySelector("#arq-sessao");
     if (as) as.onchange = async () => {
@@ -3345,8 +3871,9 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
       } catch (e) { toast("Arquivo de sessão inválido."); }
     };
     chk("#cfg-nt", "rejeitadoNT");
-    chk("#cfg-ldv", "ldNuncaVermelho");
     ligarLD(app);
+    const cd = app.querySelector("#cfg-dosagem");
+    if (cd) cd.onchange = () => { E.cfg.dosagem = cd.checked; recalcular(); salvar(); render(); toast(cd.checked ? "Estimativa de cópias ligada (captura híbrida)." : "Estimativa de cópias desligada (PCR/amplicon)."); };
     app.querySelectorAll("[data-ref]").forEach(r => r.onchange = () => {
       E.cfg["refClasse" + r.dataset.ref] = r.value; recalcular(); salvar(); render();
       toast(`Referência da classe ${r.dataset.ref}: ${r.value === "auto" ? "automática" : r.value.replace("HLA-", "")}`);
@@ -3364,7 +3891,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
   }
 
   document.addEventListener("keydown", ev => {
-    if ($("#modal")) { if (ev.key === "Escape") fecharModal(); return; }
+    if ($("#modal")) { if (ev.key === "Escape" && !$("#modal").dataset.obrigatorio) fecharModal(); return; }
     const alvo = ev.target;
     const digitando = alvo && (alvo.tagName === "INPUT" || alvo.tagName === "TEXTAREA");
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z" && !digitando) { ev.preventDefault(); return desfazer(); }
@@ -3374,6 +3901,7 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
     if (k === "?") return mostrarAtalhos();
     if (k === "escape") return fecharPainel();
     if (k === "p") return navegar(1, true);
+    if ((k === "[" || k === "]") && E.aba === "genes") { const g = genesPresentes(), i = g.indexOf(E.gene) + (k === "]" ? 1 : -1); if (g[i]) { E.gene = g[i]; E.selGenes.clear(); render(); } return; }
     if (!E.aberto) { if (k === "j" || k === "arrowdown") { ev.preventDefault(); navegar(1, true); } return; }
     const lin = E.porChave.get(E.aberto);
     if (k === "j" || k === "arrowdown") { ev.preventDefault(); return navegar(1); }
@@ -3404,9 +3932,14 @@ a.btn { text-decoration: none; color: inherit; display: inline-flex; align-items
   ["dragleave", "drop"].forEach(t => document.addEventListener(t, ev => { ev.preventDefault(); if (t === "drop" || ev.target === drop) drop.classList.remove("sobre"); }));
   document.addEventListener("drop", ev => { if (ev.dataTransfer && ev.dataTransfer.files.length && !E.cons) receberArquivos([...ev.dataTransfer.files]); });
   $("#bt-analisar").onclick = analisar;
+  (function () {
+    const salvo = localStorage.getItem("hlaConsenso:protocolo") || "captura";
+    document.querySelectorAll('input[name="protocolo"]').forEach(r => { r.checked = r.value === salvo; r.onchange = () => localStorage.setItem("hlaConsenso:protocolo", r.value); });
+  })();
   $("#abas").onclick = ev => { const b = ev.target.closest("button[data-aba]"); if (b) { E.aba = b.dataset.aba; render(); } };
   $("#bt-atalhos").onclick = mostrarAtalhos;
   $("#bt-nova").onclick = () => location.reload();
+  desenharSessoes();
   $("#bt-tema").onclick = () => {
     const r = document.documentElement, escuro = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
     r.dataset.theme = escuro ? "light" : "dark"; localStorage.setItem("hlaConsenso:tema", r.dataset.theme);
